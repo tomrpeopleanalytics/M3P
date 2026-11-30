@@ -3,107 +3,85 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Delectable Foods — Staff & Service App</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Delectable Foods — Staff App</title>
 <style>
   :root {
-    --bg: #FAF6F0;
-    --surface: #FFFFFF;
-    --primary: #7B2D26;
-    --primary-light: #9E3B33;
-    --accent: #C88A2E;
-    --accent-bg: #FFF7E8;
-    --accent-border: #E8C07D;
-    --text: #2A211C;
-    --muted: #6E6259;
-    --border: #E4DCD1;
-    --free-bg: #E7F6EC;
-    --free-text: #1B6B3A;
-    --free-border: #9ED6B3;
-    --booked-bg: #F3EFEA;
-    --booked-text: #6E6259;
-    --shadow: 0 2px 8px rgba(42, 33, 28, 0.06);
+    --bg: #FAF7F2;
+    --card: #FFFFFF;
+    --primary: #1B4332;
+    --primary-light: #2D6A4F;
+    --accent: #D97706;
+    --accent-bg: #FFFBEB;
+    --accent-border: #F59E0B;
+    --free-bg: #ECFDF5;
+    --free-border: #10B981;
+    --free-text: #065F46;
+    --occ-bg: #F3F4F6;
+    --occ-text: #4B5563;
+    --text: #1F2937;
+    --muted: #6B7280;
+    --border: #E5E7EB;
+    --shadow: 0 2px 8px rgba(0,0,0,0.06);
   }
 
   * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
     -webkit-tap-highlight-color: transparent;
   }
 
   body {
-    margin: 0;
-    padding: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background-color: var(--bg);
     color: var(--text);
-    padding-bottom: 92px;
-    line-height: 1.4;
+    line-height: 1.45;
+    padding-bottom: calc(82px + env(safe-area-inset-bottom));
   }
 
   /* Header */
-  .app-header {
+  header {
     background: var(--primary);
-    color: #FFFDF9;
-    padding: 14px 16px 12px;
+    color: #FFFFFF;
+    padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
     position: sticky;
     top: 0;
     z-index: 50;
     box-shadow: 0 2px 10px rgba(0,0,0,0.12);
-  }
-
-  .header-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
   }
 
-  .brand-title {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 20px;
+  .brand h1 {
+    font-size: 1.2rem;
     font-weight: 700;
-    letter-spacing: 0.4px;
-    margin: 0;
+    letter-spacing: 0.3px;
   }
 
-  .brand-sub {
-    font-size: 11px;
+  .brand span {
+    font-size: 0.72rem;
+    opacity: 0.85;
     text-transform: uppercase;
-    letter-spacing: 1.2px;
-    color: #F3D5A5;
-    margin-top: 2px;
+    letter-spacing: 1px;
+    display: block;
   }
 
-  .status-pill {
-    background: rgba(255,255,255,0.15);
-    border: 1px solid rgba(255,255,255,0.25);
+  .header-badge {
+    background: rgba(255,255,255,0.16);
     padding: 5px 10px;
-    border-radius: 20px;
-    font-size: 12px;
+    border-radius: 999px;
+    font-size: 0.75rem;
     font-weight: 600;
-    color: #FFF;
-  }
-
-  /* Onboarding Tip Banner */
-  .guide-banner {
-    background: #FFF9EE;
-    border-bottom: 1px solid var(--accent-border);
-    padding: 10px 16px;
-    font-size: 13px;
-    color: #5C431C;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .guide-icon {
-    font-size: 16px;
-    flex-shrink: 0;
   }
 
   /* Main Container */
-  .container {
+  main {
     max-width: 600px;
     margin: 0 auto;
-    padding: 14px 14px 24px;
+    padding: 14px 14px 20px;
   }
 
   .tab-panel {
@@ -120,63 +98,74 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* Section Headings */
-  .section-head {
+  /* Onboarding Tip Banner */
+  .tip-box {
+    background: #EFF6FF;
+    border-left: 4px solid #3B82F6;
+    color: #1E3A8A;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.83rem;
+    margin-bottom: 14px;
     display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin: 18px 0 10px;
-    padding-bottom: 4px;
-    border-bottom: 1.5px solid var(--border);
+    align-items: flex-start;
+    gap: 8px;
   }
 
-  .section-head:first-child {
+  .tip-box strong {
+    font-weight: 600;
+  }
+
+  /* Section Headings */
+  .section-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin: 18px 0 10px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .section-title:first-of-type {
     margin-top: 4px;
   }
 
-  .section-title {
-    font-family: Georgia, serif;
-    font-size: 17px;
-    font-weight: 700;
-    color: var(--primary);
-    margin: 0;
-  }
-
-  .section-count {
-    font-size: 12px;
-    color: var(--muted);
-  }
-
-  /* Cards */
-  .card {
-    background: var(--surface);
+  /* Menu Cards */
+  .menu-card {
+    background: var(--card);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 13px 14px;
+    padding: 12px 14px;
     margin-bottom: 10px;
     box-shadow: var(--shadow);
   }
 
-  .card.specialty {
+  .menu-card.specialty {
     background: var(--accent-bg);
-    border: 1.5px solid var(--accent);
-    position: relative;
+    border: 2px solid var(--accent-border);
   }
 
-  .specialty-badge {
-    display: inline-block;
+  .specialty-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
     background: var(--accent);
-    color: #FFF;
-    font-size: 11px;
+    color: #FFFFFF;
+    font-size: 0.7rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.6px;
-    padding: 3px 8px;
-    border-radius: 6px;
+    letter-spacing: 0.5px;
+    padding: 2px 8px;
+    border-radius: 999px;
     margin-bottom: 6px;
   }
 
-  .item-row {
+  .item-top {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
@@ -185,33 +174,33 @@
 
   .item-name {
     font-weight: 700;
-    font-size: 15px;
+    font-size: 0.98rem;
     color: var(--text);
   }
 
   .item-price {
     font-weight: 700;
-    font-size: 15px;
+    font-size: 0.95rem;
     color: var(--primary);
     white-space: nowrap;
   }
 
   .item-desc {
-    font-size: 13px;
+    font-size: 0.84rem;
     color: var(--muted);
     margin-top: 4px;
   }
 
-  /* Summary Box on Reservations */
-  .res-summary-grid {
+  /* Reservation & Table Summary */
+  .stats-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
 
-  .stat-box {
-    background: var(--surface);
+  .stat-card {
+    background: var(--card);
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 12px;
@@ -219,172 +208,271 @@
     box-shadow: var(--shadow);
   }
 
-  .stat-box.free-highlight {
+  .stat-card.free {
     background: var(--free-bg);
     border-color: var(--free-border);
+    color: var(--free-text);
   }
 
   .stat-num {
-    font-size: 24px;
+    font-size: 1.5rem;
     font-weight: 800;
     line-height: 1.1;
   }
 
-  .free-highlight .stat-num {
-    color: var(--free-text);
-  }
-
   .stat-label {
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 4px;
+    font-size: 0.76rem;
     font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 3px;
   }
 
-  .free-highlight .stat-label {
-    color: var(--free-text);
+  /* Search Input */
+  .search-wrap {
+    position: relative;
+    margin-bottom: 12px;
   }
 
-  /* Table Cards */
+  .search-input {
+    width: 100%;
+    padding: 11px 38px 11px 36px;
+    font-size: 0.95rem;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--text);
+    box-shadow: var(--shadow);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .search-input:focus {
+    border-color: var(--primary);
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.95rem;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .clear-search {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #E5E7EB;
+    color: #374151;
+    border: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .clear-search.visible {
+    display: flex;
+  }
+
+  .search-meta {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin: -6px 0 10px 2px;
+  }
+
   .table-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 10px;
+    box-shadow: var(--shadow);
   }
 
-  .table-card.is-free {
+  .table-card.available {
     background: var(--free-bg);
-    border: 1.5px solid var(--free-border);
+    border: 2px solid var(--free-border);
+  }
+
+  .table-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
   }
 
   .table-badge {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background: var(--occ-bg);
+    color: var(--occ-text);
     font-weight: 800;
-    font-size: 15px;
-    padding: 6px 10px;
-    border-radius: 8px;
-    background: var(--booked-bg);
-    color: var(--text);
-    min-width: 56px;
-    text-align: center;
+    font-size: 0.95rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
   }
 
-  .is-free .table-badge {
-    background: #1B6B3A;
-    color: #FFF;
+  .table-card.available .table-badge {
+    background: var(--free-border);
+    color: #FFFFFF;
+  }
+
+  .table-badge small {
+    font-size: 0.62rem;
+    font-weight: 600;
   }
 
   .table-info {
-    flex: 1;
+    min-width: 0;
   }
 
   .table-guest {
     font-weight: 700;
-    font-size: 14px;
+    font-size: 0.95rem;
+    color: var(--text);
+  }
+
+  .highlight-match {
+    background: #FEF08A;
+    color: #111827;
+    padding: 0 2px;
+    border-radius: 3px;
   }
 
   .table-meta {
-    font-size: 12px;
+    font-size: 0.8rem;
     color: var(--muted);
     margin-top: 2px;
   }
 
-  .is-free .table-meta {
-    color: var(--free-text);
-    font-weight: 500;
+  .status-pill {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    white-space: nowrap;
   }
 
-  .action-btn-sm {
-    background: #1B6B3A;
-    color: #FFF;
+  .status-pill.reserved {
+    background: #FEE2E2;
+    color: #991B1B;
+  }
+
+  .btn-take-order {
+    background: var(--primary);
+    color: #FFFFFF;
     border: none;
-    border-radius: 8px;
     padding: 8px 12px;
-    font-size: 13px;
-    font-weight: 600;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
   }
 
-  .status-tag {
-    font-size: 11px;
-    font-weight: 700;
-    padding: 4px 8px;
-    border-radius: 6px;
-    background: var(--booked-bg);
-    color: var(--booked-text);
-    text-transform: uppercase;
+  .btn-take-order:active {
+    transform: scale(0.97);
   }
 
   /* Order Pad Controls */
-  .step-box {
-    background: var(--surface);
+  .order-top-controls {
+    background: var(--card);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 14px;
-    margin-bottom: 14px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
     box-shadow: var(--shadow);
   }
 
-  .step-label {
-    font-size: 12px;
+  .field-label {
+    display: block;
+    font-size: 0.78rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.6px;
-    color: var(--primary);
-    margin-bottom: 8px;
-    display: block;
+    color: var(--muted);
+    margin-bottom: 6px;
+    letter-spacing: 0.4px;
   }
 
-  select.table-select {
+  select, textarea {
     width: 100%;
-    padding: 12px;
-    font-size: 16px;
-    font-weight: 600;
+    padding: 10px 12px;
     border: 1.5px solid var(--border);
-    border-radius: 10px;
-    background: #FFF;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background: #FFFFFF;
     color: var(--text);
-    appearance: none;
-    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237B2D26' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
-    background-repeat: no-repeat;
-    background-position: right 12px center;
-    background-size: 18px;
+    font-family: inherit;
   }
 
-  .specialty-callout {
+  select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  .specialty-reminder {
     background: var(--accent-bg);
-    border: 1.5px solid var(--accent);
-    border-radius: 12px;
-    padding: 12px 14px;
+    border: 1.5px solid var(--accent-border);
+    border-radius: 10px;
+    padding: 10px 12px;
     margin-bottom: 14px;
+    font-size: 0.84rem;
+    color: #92400E;
   }
 
-  .specialty-callout-title {
-    font-weight: 800;
-    font-size: 13px;
-    color: #8A580C;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: 4px;
+  .specialty-reminder strong {
+    color: #78350F;
+    display: block;
+    margin-bottom: 2px;
   }
 
-  .specialty-callout-text {
-    font-size: 13px;
-    color: var(--text);
-  }
-
-  .order-item-card {
+  .order-item-row {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 12px;
+    margin-bottom: 9px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .order-item-row.specialty {
+    background: var(--accent-bg);
+    border: 2px solid var(--accent-border);
+  }
+
+  .order-item-details {
+    flex: 1;
+    min-width: 0;
   }
 
   .qty-controls {
     display: flex;
     align-items: center;
     gap: 8px;
+    flex-shrink: 0;
   }
 
   .qty-btn {
@@ -392,184 +480,169 @@
     height: 34px;
     border-radius: 8px;
     border: 1.5px solid var(--border);
-    background: #FAF6F0;
-    font-size: 18px;
+    background: #F9FAFB;
+    color: var(--text);
+    font-size: 1.15rem;
     font-weight: 700;
-    color: var(--primary);
+    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
   }
 
-  .qty-btn.add {
+  .qty-btn.plus {
     background: var(--primary);
-    color: #FFF;
     border-color: var(--primary);
+    color: #FFFFFF;
+  }
+
+  .qty-btn:active {
+    transform: scale(0.94);
   }
 
   .qty-val {
-    font-weight: 700;
-    font-size: 15px;
-    min-width: 20px;
+    min-width: 22px;
     text-align: center;
-  }
-
-  /* Variant pills for Hot/Iced drinks */
-  .variant-row {
-    display: flex;
-    gap: 8px;
-    margin-top: 8px;
-    flex-wrap: wrap;
-  }
-
-  .variant-chip {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    background: #F6F1EA;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 5px 8px;
-    font-size: 12px;
-    font-weight: 600;
-  }
-
-  .mini-btn {
-    width: 24px;
-    height: 24px;
-    border-radius: 6px;
-    border: none;
-    background: var(--primary);
-    color: #FFF;
     font-weight: 700;
-    font-size: 14px;
-    cursor: pointer;
+    font-size: 0.98rem;
   }
 
-  .mini-btn.minus {
-    background: #D8CFC3;
-    color: var(--text);
-  }
-
-  /* Current Order Summary Card */
-  .summary-box {
-    background: #FFF;
+  .order-summary-box {
+    background: var(--card);
     border: 2px solid var(--primary);
-    border-radius: 14px;
-    padding: 15px;
-    margin-top: 18px;
-    box-shadow: 0 4px 14px rgba(123, 45, 38, 0.1);
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 16px;
+    box-shadow: var(--shadow);
   }
 
-  .summary-line {
+  .summary-row {
     display: flex;
     justify-content: space-between;
-    font-size: 14px;
-    padding: 5px 0;
-    border-bottom: 1px dashed var(--border);
-  }
-
-  .summary-line:last-of-type {
-    border-bottom: none;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
   }
 
   .summary-total {
     display: flex;
     justify-content: space-between;
-    font-size: 17px;
+    font-size: 1.12rem;
     font-weight: 800;
     color: var(--primary);
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 1.5px solid var(--border);
-  }
-
-  .notes-input {
-    width: 100%;
-    margin-top: 10px;
-    padding: 10px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    font-size: 14px;
-    font-family: inherit;
-  }
-
-  .submit-btn {
-    width: 100%;
-    margin-top: 12px;
-    padding: 14px;
-    background: var(--primary);
-    color: #FFF;
-    border: none;
-    border-radius: 10px;
-    font-size: 16px;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 3px 10px rgba(123, 45, 38, 0.25);
-  }
-
-  .submit-btn:disabled {
-    background: #C7BEB4;
-    box-shadow: none;
-    cursor: not-allowed;
-  }
-
-  /* Submitted Orders */
-  .ticket-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 8px;
-    margin-bottom: 8px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .ticket-table {
-    font-weight: 800;
-    font-size: 16px;
-    color: var(--primary);
-  }
-
-  .ticket-time {
-    font-size: 12px;
-    color: var(--muted);
-  }
-
-  .ticket-note {
-    background: #FAF6F0;
-    padding: 6px 10px;
-    border-radius: 6px;
-    font-size: 12px;
-    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 8px;
     margin-top: 8px;
   }
 
-  .clear-btn {
-    background: transparent;
-    border: 1px solid #C94A4A;
-    color: #C94A4A;
+  .btn-submit-order {
+    width: 100%;
+    background: var(--primary);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-top: 12px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(27, 67, 50, 0.25);
+  }
+
+  .btn-submit-order:active {
+    transform: scale(0.98);
+  }
+
+  /* Submitted Orders */
+  .submitted-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--primary);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .submitted-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+  }
+
+  .submitted-table {
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: var(--primary);
+  }
+
+  .submitted-time {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .submitted-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    padding: 3px 0;
+  }
+
+  .submitted-note {
+    margin-top: 8px;
     padding: 6px 10px;
+    background: #F3F4F6;
     border-radius: 6px;
-    font-size: 12px;
+    font-size: 0.82rem;
+    color: #374151;
+  }
+
+  .submitted-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    font-weight: 800;
+    font-size: 0.96rem;
+  }
+
+  .btn-clear-all {
+    background: transparent;
+    border: 1px solid #DC2626;
+    color: #DC2626;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 0.78rem;
     font-weight: 600;
     cursor: pointer;
   }
 
-  /* Bottom Navigation Bar (iOS Tab Bar Style) */
-  .bottom-nav {
+  .empty-state {
+    text-align: center;
+    padding: 36px 16px;
+    color: var(--muted);
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px dashed var(--border);
+  }
+
+  /* Bottom Navigation */
+  nav.bottom-nav {
     position: fixed;
     bottom: 0;
     left: 0;
     right: 0;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: #FFFFFF;
     border-top: 1px solid var(--border);
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     padding: 6px 4px calc(8px + env(safe-area-inset-bottom));
-    z-index: 100;
+    z-index: 60;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
   }
 
   .nav-btn {
@@ -580,35 +653,49 @@
     align-items: center;
     justify-content: center;
     gap: 3px;
-    padding: 4px 2px;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 0.72rem;
     font-weight: 600;
+    padding: 4px 2px;
     cursor: pointer;
     position: relative;
   }
 
-  .nav-btn.active {
-    color: var(--primary);
+  .nav-btn .icon {
+    font-size: 1.25rem;
+    line-height: 1;
   }
 
-  .nav-icon {
-    font-size: 20px;
-    line-height: 1;
+  .nav-btn.active {
+    color: var(--primary);
+    font-weight: 700;
+  }
+
+  .nav-btn.active::after {
+    content: "";
+    position: absolute;
+    top: -6px;
+    width: 28px;
+    height: 3px;
+    background: var(--primary);
+    border-radius: 0 0 4px 4px;
   }
 
   .nav-badge {
     position: absolute;
-    top: 1px;
+    top: 0;
     right: 18%;
-    background: var(--primary);
-    color: #FFF;
-    font-size: 10px;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-size: 0.65rem;
     font-weight: 800;
-    padding: 1px 5px;
-    border-radius: 10px;
-    min-width: 16px;
-    text-align: center;
+    min-width: 17px;
+    height: 17px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
   }
 
   /* Toast Notification */
@@ -617,17 +704,17 @@
     top: 72px;
     left: 50%;
     transform: translateX(-50%) translateY(-20px);
-    background: #1B6B3A;
-    color: #FFF;
+    background: #111827;
+    color: #FFFFFF;
     padding: 10px 18px;
-    border-radius: 24px;
-    font-size: 13px;
+    border-radius: 999px;
+    font-size: 0.85rem;
     font-weight: 600;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.2);
     opacity: 0;
     pointer-events: none;
     transition: all 0.25s ease;
-    z-index: 200;
+    z-index: 100;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.2);
     white-space: nowrap;
   }
 
@@ -639,554 +726,487 @@
 </head>
 <body>
 
-  <header class="app-header">
-    <div class="header-top">
-      <div>
-        <h1 class="brand-title">Delectable Foods</h1>
-        <div class="brand-sub">Est. 2008 &bull; Singapore</div>
-      </div>
-      <div class="status-pill" id="headerFreeBadge">2 Tables Free</div>
-    </div>
-  </header>
-
-  <div class="guide-banner" id="guideBanner">
-    <span class="guide-icon">💡</span>
-    <span id="guideText"><strong>Step 1:</strong> Browse the 15-item menu below, or tap <strong>Order Pad</strong> to take a table order.</span>
+<header>
+  <div class="brand">
+    <h1>Delectable Foods</h1>
+    <span>EST. 2008 • Staff POS</span>
   </div>
+  <div class="header-badge" id="freeTablesBadge">2 Tables Free</div>
+</header>
 
-  <div id="toast" class="toast">Order saved to Submitted Orders!</div>
+<div id="toast" class="toast">Order saved!</div>
 
-  <main class="container">
-    <!-- TAB 1: MENU -->
-    <section id="tab-menu" class="tab-panel active">
-      <div id="menuContainer"></div>
-    </section>
+<main>
+  <!-- TAB 1: MENU -->
+  <section id="tab-menu" class="tab-panel active">
+    <div class="tip-box">
+      <span>💡</span>
+      <div><strong>Step 1 — Menu Reference:</strong> Gold highlighted items mark <strong>Today's Specialty of the House</strong> to recommend to guests.</div>
+    </div>
+    <div id="menu-container"></div>
+  </section>
 
-    <!-- TAB 2: RESERVATION LIST -->
-    <section id="tab-reservations" class="tab-panel">
-      <div class="res-summary-grid">
-        <div class="stat-box free-highlight">
-          <div class="stat-num" id="freeCountDisplay">2</div>
-          <div class="stat-label">Available Tables</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num" id="bookedCountDisplay">8</div>
-          <div class="stat-label">Filled Reservations</div>
-        </div>
+  <!-- TAB 2: RESERVATION LIST & TABLES -->
+  <section id="tab-tables" class="tab-panel">
+    <div class="tip-box">
+      <span>📋</span>
+      <div><strong>Step 2 — Floor & Reservations:</strong> Search by guest first or last name, or tap <strong>Take Order</strong> on an available table.</div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num" id="filledCount">8</div>
+        <div class="stat-label">Filled Reservations</div>
       </div>
-
-      <div class="section-head">
-        <h2 class="section-title">Floor &amp; Table Status</h2>
-        <span class="section-count">10 Tables Total</span>
+      <div class="stat-card free">
+        <div class="stat-num" id="availCount">2</div>
+        <div class="stat-label">Available Tables</div>
       </div>
-      <div id="reservationContainer"></div>
-    </section>
+    </div>
 
-    <!-- TAB 3: ORDER PAD -->
-    <section id="tab-orderpad" class="tab-panel">
-      <div class="step-box">
-        <label class="step-label" for="tableSelect">1. Select Table Number</label>
-        <select id="tableSelect" class="table-select"></select>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input
+        type="text"
+        id="guestSearchInput"
+        class="search-input"
+        placeholder="Search guest first or last name..."
+        autocomplete="off"
+        autocorrect="off"
+        spellcheck="false"
+      />
+      <button type="button" id="clearSearchBtn" class="clear-search" aria-label="Clear search">✕</button>
+    </div>
+    <div id="searchMeta" class="search-meta"></div>
+
+    <div id="tables-container"></div>
+  </section>
+
+  <!-- TAB 3: ORDER PAD -->
+  <section id="tab-order" class="tab-panel">
+    <div class="tip-box">
+      <span>📝</span>
+      <div><strong>Step 3 — Order Pad:</strong> Pick a table number, tap <strong>+</strong> to add items, and submit to send to the kitchen log.</div>
+    </div>
+
+    <div class="order-top-controls">
+      <label class="field-label" for="tableSelect">Select Table Number</label>
+      <select id="tableSelect"></select>
+    </div>
+
+    <div class="specialty-reminder">
+      <strong>⭐ Reminder — Offer Today's Specialty of the House:</strong>
+      Signature Nyonya Laksa (S$7.50)
+    </div>
+
+    <div id="order-items-container"></div>
+
+    <div class="order-top-controls" style="margin-top:14px;">
+      <label class="field-label" for="orderNotes">Kitchen / Special Notes (Optional)</label>
+      <textarea id="orderNotes" rows="2" placeholder="e.g. Less spicy, extra chili, no ice..."></textarea>
+    </div>
+
+    <div class="order-summary-box">
+      <div class="summary-row">
+        <span>Selected Table</span>
+        <strong id="summaryTable">T-03</strong>
       </div>
-
-      <div class="specialty-callout">
-        <div class="specialty-callout-title">⭐ Today's House Specialty — Recommend First!</div>
-        <div class="specialty-callout-text">
-          <strong>Signature Nyonya Laksa (S$7.50)</strong> &amp; <strong>Chendol (S$4.00)</strong> — Remind guests about our rich coconut laksa and gula melaka chendol!
-        </div>
+      <div class="summary-row">
+        <span>Total Items</span>
+        <strong id="summaryCount">0</strong>
       </div>
-
-      <div class="step-box" style="padding-bottom: 6px;">
-        <span class="step-label">2. Tap (+) to Add Menu Items</span>
-        <div id="orderPadItems"></div>
+      <div class="summary-total">
+        <span>Estimated Total</span>
+        <span id="summaryTotal">S$0.00</span>
       </div>
+      <button type="button" class="btn-submit-order" id="submitOrderBtn">Submit Order</button>
+    </div>
+  </section>
 
-      <div class="summary-box" id="liveSummaryBox">
-        <span class="step-label" style="margin-bottom: 6px;">3. Current Order Summary</span>
-        <div id="currentOrderLines">
-          <div style="font-size: 13px; color: var(--muted); padding: 6px 0;">No items selected yet. Tap + on items above.</div>
-        </div>
-        <div class="summary-total">
-          <span>Estimated Total</span>
-          <span id="currentOrderTotal">S$0.00</span>
-        </div>
-        <input type="text" id="orderNotes" class="notes-input" placeholder="Optional kitchen note (e.g., less spicy, no cockles, extra chili)...">
-        <button id="submitOrderBtn" class="submit-btn" disabled onclick="submitOrder()">Save &amp; Submit Order</button>
-      </div>
-    </section>
+  <!-- TAB 4: SUBMITTED ORDERS -->
+  <section id="tab-submitted" class="tab-panel">
+    <div class="tip-box">
+      <span>✅</span>
+      <div><strong>Step 4 — Submitted Orders:</strong> All completed orders placed on this device are summarized below, newest first.</div>
+    </div>
 
-    <!-- TAB 4: SUBMITTED ORDERS -->
-    <section id="tab-submitted" class="tab-panel">
-      <div class="section-head">
-        <h2 class="section-title">Submitted Orders</h2>
-        <button class="clear-btn" onclick="clearAllOrders()">Clear All</button>
-      </div>
-      <div id="submittedContainer"></div>
-    </section>
-  </main>
+    <div class="section-title">
+      <span>Saved Orders (<span id="submittedCountHeader">0</span>)</span>
+      <button type="button" class="btn-clear-all" id="clearOrdersBtn">Clear All</button>
+    </div>
 
-  <!-- Bottom Tab Bar -->
-  <nav class="bottom-nav" role="tablist">
-    <button class="nav-btn active" onclick="switchTab('menu', this)">
-      <span class="nav-icon">📖</span>
-      <span>1. Menu</span>
-    </button>
-    <button class="nav-btn" onclick="switchTab('reservations', this)">
-      <span class="nav-icon">🪑</span>
-      <span>2. Tables</span>
-    </button>
-    <button class="nav-btn" onclick="switchTab('orderpad', this)">
-      <span class="nav-icon">📝</span>
-      <span>3. Order Pad</span>
-    </button>
-    <button class="nav-btn" onclick="switchTab('submitted', this)">
-      <span class="nav-icon">✅</span>
-      <span>4. Submitted</span>
-      <span class="nav-badge" id="submittedBadge">0</span>
-    </button>
-  </nav>
+    <div id="submitted-container"></div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button type="button" class="nav-btn active" data-tab="tab-menu">
+    <span class="icon">📖</span>
+    <span>Menu</span>
+  </button>
+  <button type="button" class="nav-btn" data-tab="tab-tables">
+    <span class="icon">🪑</span>
+    <span>Tables</span>
+  </button>
+  <button type="button" class="nav-btn" data-tab="tab-order">
+    <span class="icon">📝</span>
+    <span>Order Pad</span>
+  </button>
+  <button type="button" class="nav-btn" data-tab="tab-submitted">
+    <span class="icon">🧾</span>
+    <span>Submitted</span>
+    <span class="nav-badge" id="submittedBadge">0</span>
+  </button>
+</nav>
 
 <script>
-  // Menu Data (15 items)
   const MENU_ITEMS = [
     // Main Dishes
-    {
-      id: "m1",
-      category: "Main Dishes",
-      name: "Hainanese Chicken Rice",
-      price: 6.50,
-      desc: "Poached or roasted chicken with fragrant chicken-fat rice, ginger-garlic paste, chili sauce & clear soup.",
-      specialty: false
-    },
-    {
-      id: "m2",
-      category: "Main Dishes",
-      name: "Signature Nyonya Laksa",
-      price: 7.50,
-      desc: "Thick rice vermicelli in a rich spicy coconut curry broth with prawns, fishcake, bean sprouts & tau pok.",
-      specialty: true,
-      specialtyLabel: "★ Today's Specialty of the House"
-    },
-    {
-      id: "m3",
-      category: "Main Dishes",
-      name: "Nasi Lemak Royale",
-      price: 7.00,
-      desc: "Pandan-infused coconut rice with crispy fried chicken wing, sambal, fried egg, roasted peanuts & ikan bilis.",
-      specialty: false
-    },
-    {
-      id: "m4",
-      category: "Main Dishes",
-      name: "Bak Kut Teh (Pork Rib Soup)",
-      price: 8.50,
-      desc: "Tender pork ribs simmered in a rich peppery garlic broth, served with steamed white rice.",
-      specialty: false
-    },
-    {
-      id: "m5",
-      category: "Main Dishes",
-      name: "Fried Carrot Cake (Black or White)",
-      price: 5.50,
-      desc: "Wok-fried radish cake cubes with egg, preserved radish (chai poh) & garlic.",
-      specialty: false
-    },
-
+    { id: "d1", category: "Main Dishes", name: "Hainanese Chicken Rice", price: 6.50, desc: "Poached or roasted chicken with fragrant chicken-fat rice, ginger-garlic paste, chili sauce & soup.", specialty: false },
+    { id: "d2", category: "Main Dishes", name: "Signature Nyonya Laksa", price: 7.50, desc: "Thick rice vermicelli in rich spicy coconut curry broth with prawns, fishcake, bean sprouts & tau pok.", specialty: true },
+    { id: "d3", category: "Main Dishes", name: "Nasi Lemak Royale", price: 7.00, desc: "Pandan coconut rice with crispy fried chicken wing, sambal, fried egg, peanuts & ikan bilis.", specialty: false },
+    { id: "d4", category: "Main Dishes", name: "Bak Kut Teh (Pork Rib Soup)", price: 8.50, desc: "Tender pork ribs simmered in peppery garlic broth, served with steamed white rice.", specialty: false },
+    { id: "d5", category: "Main Dishes", name: "Fried Carrot Cake (Black/White)", price: 5.50, desc: "Wok-fried radish cake cubes with egg, preserved radish (chai poh) & garlic.", specialty: false },
     // Desserts
-    {
-      id: "d1",
-      category: "Desserts",
-      name: "Chendol",
-      price: 4.00,
-      desc: "Shaved ice topped with pandan green jelly, red beans, rich coconut milk & gula melaka syrup.",
-      specialty: true,
-      specialtyLabel: "★ House Dessert Pick"
-    },
-    {
-      id: "d2",
-      category: "Desserts",
-      name: "Ice Kachang",
-      price: 4.00,
-      desc: "Mountain of shaved ice drizzled with rose & palm sugar syrups over red beans, sweet corn, grass jelly & attap chee.",
-      specialty: false
-    },
-    {
-      id: "d3",
-      category: "Desserts",
-      name: "Pulut Hitam (Black Glutinous Rice)",
-      price: 4.50,
-      desc: "Warm, sweet black glutinous rice porridge finished with a swirl of salted coconut cream.",
-      specialty: false
-    },
-    {
-      id: "d4",
-      category: "Desserts",
-      name: "Tau Suan with You Tiao",
-      price: 3.50,
-      desc: "Warm split mung bean dessert soup served with crispy fried dough fritters.",
-      specialty: false
-    },
-    {
-      id: "d5",
-      category: "Desserts",
-      name: "Mango Pomelo Sago",
-      price: 5.50,
-      desc: "Chilled mango puree with fresh mango cubes, pomelo sacs & pearl sago.",
-      specialty: false
-    },
-
+    { id: "s1", category: "Desserts", name: "Chendol", price: 4.00, desc: "Shaved ice topped with pandan green jelly, red beans, coconut milk & gula melaka syrup.", specialty: false },
+    { id: "s2", category: "Desserts", name: "Ice Kachang", price: 4.00, desc: "Shaved ice drizzled with rose & palm sugar syrups over red beans, sweet corn, grass jelly & attap chee.", specialty: false },
+    { id: "s3", category: "Desserts", name: "Pulut Hitam", price: 4.50, desc: "Warm sweet black glutinous rice porridge finished with a swirl of salted coconut cream.", specialty: false },
+    { id: "s4", category: "Desserts", name: "Tau Suan with You Tiao", price: 3.50, desc: "Warm split mung bean dessert soup served with crispy fried dough fritters.", specialty: false },
+    { id: "s5", category: "Desserts", name: "Mango Pomelo Sago", price: 5.50, desc: "Chilled mango puree with fresh mango cubes, pomelo sacs & pearl sago.", specialty: false },
     // Drinks
-    {
-      id: "b1",
-      category: "Drinks",
-      name: "Kopi / Teh",
-      desc: "Traditional Nanyang coffee or pulled milk tea sweetened with condensed milk.",
-      variants: [
-        { key: "b1_hot", label: "Hot", price: 2.20 },
-        { key: "b1_iced", label: "Iced", price: 2.80 }
-      ],
-      priceDisplay: "S$2.20 Hot / S$2.80 Iced",
-      specialty: false
-    },
-    {
-      id: "b2",
-      category: "Drinks",
-      name: "Yuan Yang",
-      desc: "Classic local blend of Nanyang coffee and pulled milk tea.",
-      variants: [
-        { key: "b2_hot", label: "Hot", price: 2.50 },
-        { key: "b2_iced", label: "Iced", price: 3.00 }
-      ],
-      priceDisplay: "S$2.50 Hot / S$3.00 Iced",
-      specialty: false
-    },
-    {
-      id: "b3",
-      category: "Drinks",
-      name: "Iced Calamansi Juice",
-      price: 2.80,
-      desc: "Freshly squeezed local lime juice with a sweet-tangy balance.",
-      specialty: false
-    },
-    {
-      id: "b4",
-      category: "Drinks",
-      name: "Iced Bandung",
-      price: 3.00,
-      desc: "Chilled rose-syrup milk drink.",
-      specialty: false
-    },
-    {
-      id: "b5",
-      category: "Drinks",
-      name: "Fresh Sugarcane Juice with Lemon",
-      price: 3.20,
-      desc: "Freshly pressed sugarcane juice served over ice with a squeeze of lemon.",
-      specialty: false
-    }
+    { id: "b1", category: "Drinks", name: "Kopi / Teh (Hot)", price: 2.20, desc: "Traditional Nanyang coffee or pulled milk tea sweetened with condensed milk.", specialty: false },
+    { id: "b2", category: "Drinks", name: "Kopi / Teh (Iced)", price: 2.80, desc: "Chilled traditional Nanyang coffee or pulled milk tea over ice.", specialty: false },
+    { id: "b3", category: "Drinks", name: "Yuan Yang (Hot)", price: 2.50, desc: "Classic local blend of coffee and milk tea.", specialty: false },
+    { id: "b4", category: "Drinks", name: "Yuan Yang (Iced)", price: 3.00, desc: "Chilled local blend of coffee and milk tea over ice.", specialty: false },
+    { id: "b5", category: "Drinks", name: "Iced Calamansi Juice", price: 2.80, desc: "Freshly squeezed local lime juice with a sweet-tangy balance.", specialty: false },
+    { id: "b6", category: "Drinks", name: "Iced Bandung", price: 3.00, desc: "Chilled rose-syrup milk drink.", specialty: false },
+    { id: "b7", category: "Drinks", name: "Fresh Sugarcane Juice w/ Lemon", price: 3.20, desc: "Freshly pressed sugarcane juice served over ice with a squeeze of lemon.", specialty: false }
   ];
 
-  // Reservations Data (8 Filled, 2 Free: T-03 and T-07)
-  const TABLES_DATA = [
-    { id: "T-01", seats: 2, status: "booked", time: "12:00 PM", guest: "Mr. Tan Wei Ming (2 pax)", note: "Seated • Window" },
-    { id: "T-02", seats: 4, status: "booked", time: "12:15 PM", guest: "Ms. Siti Aminah (4 pax)", note: "Seated • Baby chair" },
-    { id: "T-03", seats: 2, status: "free",   time: "Open Now", guest: "AVAILABLE TABLE", note: "2-Seater • Ready for walk-in" },
-    { id: "T-04", seats: 4, status: "booked", time: "12:30 PM", guest: "David & Sarah Lim (3 pax)", note: "Seated • Main Hall" },
-    { id: "T-05", seats: 6, status: "booked", time: "12:45 PM", guest: "Dr. Rajesh Kumar (6 pax)", note: "Arriving soon • Booth" },
-    { id: "T-06", seats: 4, status: "booked", time: "01:00 PM", guest: "Mdm. Wong Mei Ling (4 pax)", note: "Reserved • Birthday" },
-    { id: "T-07", seats: 4, status: "free",   time: "Open Now", guest: "AVAILABLE TABLE", note: "4-Seater • Ready for walk-in" },
-    { id: "T-08", seats: 2, status: "booked", time: "01:15 PM", guest: "Chloe Ng (2 pax)", note: "Reserved • Corner" },
-    { id: "T-09", seats: 6, status: "booked", time: "01:30 PM", guest: "Marcus Chua Party (5 pax)", note: "Reserved • Round Table" },
-    { id: "T-10", seats: 4, status: "booked", time: "01:45 PM", guest: "Priya Nair (4 pax)", note: "Reserved • Near Patio" }
+  const TABLES = [
+    { id: "T-01", seats: 2, status: "reserved", guest: "Tan Wei Ming", pax: 2, time: "12:00 PM" },
+    { id: "T-02", seats: 4, status: "reserved", guest: "Priya Nair", pax: 4, time: "12:15 PM" },
+    { id: "T-03", seats: 4, status: "available", guest: "Available for Walk-in", pax: 0, time: "Open Now" },
+    { id: "T-04", seats: 2, status: "reserved", guest: "Marcus Lim", pax: 2, time: "12:30 PM" },
+    { id: "T-05", seats: 6, status: "reserved", guest: "Siti Rahmah", pax: 5, time: "12:30 PM" },
+    { id: "T-06", seats: 4, status: "reserved", guest: "David Chen", pax: 3, time: "12:45 PM" },
+    { id: "T-07", seats: 2, status: "available", guest: "Available for Walk-in", pax: 0, time: "Open Now" },
+    { id: "T-08", seats: 4, status: "reserved", guest: "Rachel Koh", pax: 4, time: "1:00 PM" },
+    { id: "T-09", seats: 6, status: "reserved", guest: "Ahmad Fauzi", pax: 6, time: "1:15 PM" },
+    { id: "T-10", seats: 4, status: "reserved", guest: "Jessica Wong", pax: 4, time: "1:30 PM" }
   ];
 
-  // State
-  let currentCart = {}; // key -> { name, price, qty }
-  let submittedOrders = JSON.parse(localStorage.getItem("df_submitted_orders") || "[]");
+  const STORAGE_KEY = "delectable_foods_orders_v1";
+  let cart = {};
+  let submittedOrders = [];
 
-  const TAB_GUIDES = {
-    menu: "<strong>1. Menu:</strong> Highlighted gold items are <strong>Today's House Specialties</strong> to recommend to guests.",
-    reservations: "<strong>2. Tables:</strong> <strong>T-03</strong> and <strong>T-07</strong> are currently free. Tap <em>Take Order</em> on a free table to jump straight to the Order Pad.",
-    orderpad: "<strong>3. Order Pad:</strong> Pick a table, tap <strong>+</strong> to add dishes, and tap <strong>Save & Submit Order</strong> at the bottom.",
-    submitted: "<strong>4. Submitted Orders:</strong> All saved table orders appear here for kitchen & billing reference."
-  };
-
-  function switchTab(tabName, btnEl) {
-    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-    document.getElementById("tab-" + tabName).classList.add("active");
-
-    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-    if (btnEl) {
-      btnEl.classList.add("active");
-    } else {
-      const idx = ["menu", "reservations", "orderpad", "submitted"].indexOf(tabName);
-      document.querySelectorAll(".nav-btn")[idx].classList.add("active");
+  function loadOrders() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      submittedOrders = raw ? JSON.parse(raw) : [];
+    } catch (e) {
+      submittedOrders = [];
     }
-
-    document.getElementById("guideText").innerHTML = TAB_GUIDES[tabName];
-    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function renderMenu() {
-    const container = document.getElementById("menuContainer");
-    const categories = ["Main Dishes", "Desserts", "Drinks"];
-    let html = "";
-
-    categories.forEach(cat => {
-      const items = MENU_ITEMS.filter(i => i.category === cat);
-      html += `
-        <div class="section-head">
-          <h2 class="section-title">${cat}</h2>
-          <span class="section-count">${items.length} items</span>
-        </div>
-      `;
-      items.forEach(item => {
-        const priceText = item.priceDisplay ? item.priceDisplay : `S$${item.price.toFixed(2)}`;
-        html += `
-          <div class="card ${item.specialty ? 'specialty' : ''}">
-            ${item.specialty ? `<div class="specialty-badge">${item.specialtyLabel}</div>` : ''}
-            <div class="item-row">
-              <div class="item-name">${item.name}</div>
-              <div class="item-price">${priceText}</div>
-            </div>
-            <div class="item-desc">${item.desc}</div>
-          </div>
-        `;
-      });
-    });
-
-    container.innerHTML = html;
+  function saveOrders() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(submittedOrders));
+    } catch (e) {}
   }
 
-  function renderReservations() {
-    const container = document.getElementById("reservationContainer");
-    let html = "";
-
-    // Sort free tables to top or keep order with clear badges
-    TABLES_DATA.forEach(t => {
-      const isFree = t.status === "free";
-      html += `
-        <div class="card table-card ${isFree ? 'is-free' : ''}">
-          <div class="table-badge">${t.id}</div>
-          <div class="table-info">
-            <div class="table-guest">${t.guest}</div>
-            <div class="table-meta">${t.time} &bull; ${t.note}</div>
-          </div>
-          ${isFree
-            ? `<button class="action-btn-sm" onclick="startOrderForTable('${t.id}')">Take Order →</button>`
-            : `<span class="status-tag">Filled</span>`
-          }
-        </div>
-      `;
-    });
-
-    container.innerHTML = html;
-  }
-
-  function startOrderForTable(tableId) {
-    const select = document.getElementById("tableSelect");
-    select.value = tableId;
-    switchTab("orderpad");
-    showToast(`Selected ${tableId} on Order Pad`);
-  }
-
-  function populateTableSelect() {
-    const select = document.getElementById("tableSelect");
-    select.innerHTML = TABLES_DATA.map(t => {
-      const label = t.status === "free"
-        ? `${t.id} — FREE (${t.seats} Seater)`
-        : `${t.id} — ${t.guest}`;
-      return `<option value="${t.id}">${label}</option>`;
-    }).join("");
-    select.value = "T-03";
-  }
-
-  function renderOrderPad() {
-    const container = document.getElementById("orderPadItems");
-    const categories = ["Main Dishes", "Desserts", "Drinks"];
-    let html = "";
-
-    categories.forEach(cat => {
-      const items = MENU_ITEMS.filter(i => i.category === cat);
-      html += `<div style="font-weight:700; font-size:13px; color:var(--primary); margin:12px 0 6px; border-bottom:1px solid var(--border); padding-bottom:3px;">${cat}</div>`;
-
-      items.forEach(item => {
-        if (item.variants) {
-          html += `
-            <div style="padding: 9px 0; border-bottom: 1px dashed var(--border);">
-              <div style="font-weight:700; font-size:14px;">${item.name}</div>
-              <div class="variant-row">
-                ${item.variants.map(v => {
-                  const qty = currentCart[v.key] ? currentCart[v.key].qty : 0;
-                  return `
-                    <div class="variant-chip">
-                      <span>${v.label} (S$${v.price.toFixed(2)})</span>
-                      <button class="mini-btn minus" onclick="updateQty('${v.key}', '${item.name} (${v.label})', ${v.price}, -1)">-</button>
-                      <span style="min-width:14px; text-align:center;">${qty}</span>
-                      <button class="mini-btn" onclick="updateQty('${v.key}', '${item.name} (${v.label})', ${v.price}, 1)">+</button>
-                    </div>
-                  `;
-                }).join("")}
-              </div>
-            </div>
-          `;
-        } else {
-          const qty = currentCart[item.id] ? currentCart[item.id].qty : 0;
-          html += `
-            <div class="order-item-card" style="padding: 9px 6px; border-bottom: 1px dashed var(--border); ${item.specialty ? 'background:var(--accent-bg); border-radius:8px; margin:4px 0; padding:9px 8px; border:1px solid var(--accent-border);' : ''}">
-              <div style="flex:1;">
-                ${item.specialty ? `<div style="font-size:10px; font-weight:800; color:#8A580C; text-transform:uppercase;">★ Today's Specialty</div>` : ''}
-                <div style="font-weight:700; font-size:14px;">${item.name}</div>
-                <div style="font-size:12px; color:var(--primary); font-weight:600;">S$${item.price.toFixed(2)}</div>
-              </div>
-              <div class="qty-controls">
-                <button class="qty-btn" onclick="updateQty('${item.id}', '${item.name.replace(/'/g, "\'")}', ${item.price}, -1)">−</button>
-                <span class="qty-val">${qty}</span>
-                <button class="qty-btn add" onclick="updateQty('${item.id}', '${item.name.replace(/'/g, "\'")}', ${item.price}, 1)">+</button>
-              </div>
-            </div>
-          `;
-        }
-      });
-    });
-
-    container.innerHTML = html;
-    renderLiveSummary();
-  }
-
-  function updateQty(key, name, price, delta) {
-    if (!currentCart[key]) {
-      currentCart[key] = { name, price, qty: 0 };
-    }
-    currentCart[key].qty += delta;
-    if (currentCart[key].qty <= 0) {
-      delete currentCart[key];
-    }
-    renderOrderPad();
-  }
-
-  function renderLiveSummary() {
-    const linesEl = document.getElementById("currentOrderLines");
-    const totalEl = document.getElementById("currentOrderTotal");
-    const btnEl = document.getElementById("submitOrderBtn");
-
-    const entries = Object.values(currentCart);
-    if (entries.length === 0) {
-      linesEl.innerHTML = `<div style="font-size: 13px; color: var(--muted); padding: 6px 0;">No items selected yet. Tap + on items above.</div>`;
-      totalEl.textContent = "S$0.00";
-      btnEl.disabled = true;
-      return;
-    }
-
-    let total = 0;
-    linesEl.innerHTML = entries.map(item => {
-      const sub = item.price * item.qty;
-      total += sub;
-      return `
-        <div class="summary-line">
-          <span><strong>${item.qty}×</strong> ${item.name}</span>
-          <span>S$${sub.toFixed(2)}</span>
-        </div>
-      `;
-    }).join("");
-
-    totalEl.textContent = `S$${total.toFixed(2)}`;
-    btnEl.disabled = false;
-  }
-
-  function submitOrder() {
-    const entries = Object.values(currentCart);
-    if (entries.length === 0) return;
-
-    const tableId = document.getElementById("tableSelect").value;
-    const notes = document.getElementById("orderNotes").value.trim();
-    const total = entries.reduce((sum, i) => sum + i.price * i.qty, 0);
-
-    const now = new Date();
-    const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
-    const orderRecord = {
-      id: Date.now(),
-      table: tableId,
-      time: timeStr,
-      items: entries,
-      notes: notes,
-      total: total
-    };
-
-    submittedOrders.unshift(orderRecord);
-    localStorage.setItem("df_submitted_orders", JSON.stringify(submittedOrders));
-
-    // Reset current pad
-    currentCart = {};
-    document.getElementById("orderNotes").value = "";
-    renderOrderPad();
-    renderSubmittedOrders();
-
-    showToast(`Order for ${tableId} saved!`);
-    switchTab("submitted");
-  }
-
-  function renderSubmittedOrders() {
-    const container = document.getElementById("submittedContainer");
-    const badge = document.getElementById("submittedBadge");
-    badge.textContent = submittedOrders.length;
-
-    if (submittedOrders.length === 0) {
-      container.innerHTML = `
-        <div class="card" style="text-align:center; padding:28px 16px; color:var(--muted);">
-          <div style="font-size:28px; margin-bottom:8px;">📋</div>
-          <div style="font-weight:700; color:var(--text); margin-bottom:4px;">No Submitted Orders Yet</div>
-          <div style="font-size:13px; margin-bottom:14px;">Go to the <strong>3. Order Pad</strong> tab to select a table and add dishes.</div>
-          <button class="action-btn-sm" style="background:var(--primary);" onclick="switchTab('orderpad')">Open Order Pad</button>
-        </div>
-      `;
-      return;
-    }
-
-    container.innerHTML = submittedOrders.map(order => `
-      <div class="card">
-        <div class="ticket-header">
-          <div>
-            <span class="ticket-table">Table ${order.table}</span>
-            <span style="font-size:11px; background:#E7F6EC; color:#1B6B3A; font-weight:700; padding:2px 6px; border-radius:4px; margin-left:6px;">SENT TO KITCHEN</span>
-          </div>
-          <span class="ticket-time">${order.time}</span>
-        </div>
-        ${order.items.map(i => `
-          <div class="summary-line">
-            <span><strong>${i.qty}×</strong> ${i.name}</span>
-            <span>S$${(i.price * i.qty).toFixed(2)}</span>
-          </div>
-        `).join("")}
-        ${order.notes ? `<div class="ticket-note"><strong>Note:</strong> ${order.notes}</div>` : ""}
-        <div class="summary-total" style="font-size:15px;">
-          <span>Total</span>
-          <span>S$${order.total.toFixed(2)}</span>
-        </div>
-      </div>
-    `).join("");
-  }
-
-  function clearAllOrders() {
-    if (submittedOrders.length === 0) return;
-    submittedOrders = [];
-    localStorage.removeItem("df_submitted_orders");
-    renderSubmittedOrders();
-    showToast("Cleared all submitted orders");
+  function formatMoney(val) {
+    return "S$" + val.toFixed(2);
   }
 
   function showToast(msg) {
     const t = document.getElementById("toast");
     t.textContent = msg;
     t.classList.add("show");
-    setTimeout(() => t.classList.remove("show"), 2400);
+    setTimeout(() => t.classList.remove("show"), 2200);
   }
 
+  // Switch Tab
+  function switchTab(tabId) {
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById(tabId).classList.add("active");
+    document.querySelector(`.nav-btn[data-tab="${tabId}"]`).classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+
+  // Render Menu (Tab 1)
+  function renderMenu() {
+    const container = document.getElementById("menu-container");
+    const categories = ["Main Dishes", "Desserts", "Drinks"];
+    container.innerHTML = categories.map(cat => {
+      const items = MENU_ITEMS.filter(i => i.category === cat);
+      return `
+        <div class="section-title"><span>${cat}</span></div>
+        ${items.map(item => `
+          <div class="menu-card ${item.specialty ? "specialty" : ""}">
+            ${item.specialty ? `<div class="specialty-tag">⭐ Today's Specialty of the House</div>` : ""}
+            <div class="item-top">
+              <div class="item-name">${item.name}</div>
+              <div class="item-price">${formatMoney(item.price)}</div>
+            </div>
+            <div class="item-desc">${item.desc}</div>
+          </div>
+        `).join("")}
+      `;
+    }).join("");
+  }
+
+  function escapeRegExp(str) {
+    return str.replace(/[.*+?^${}()|[\]\]/g, "\$&");
+  }
+
+  function highlightMatch(text, query) {
+    if (!query) return text;
+    const regex = new RegExp(`(${escapeRegExp(query)})`, "gi");
+    return text.replace(regex, `<span class="highlight-match">$1</span>`);
+  }
+
+  // Render Tables & Reservations (Tab 2)
+  function renderTables(searchTerm = "") {
+    const container = document.getElementById("tables-container");
+    const metaEl = document.getElementById("searchMeta");
+    const query = searchTerm.trim();
+    const lowerQuery = query.toLowerCase();
+
+    const filtered = query
+      ? TABLES.filter(t => t.status === "reserved" && t.guest.toLowerCase().includes(lowerQuery))
+      : TABLES;
+
+    if (query) {
+      metaEl.textContent = `Showing ${filtered.length} matching reservation${filtered.length === 1 ? "" : "s"} for "${query}"`;
+    } else {
+      metaEl.textContent = "";
+    }
+
+    if (filtered.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <div style="font-size:1.8rem;margin-bottom:6px;">🔎</div>
+          <strong>No reservation found for "${query}"</strong>
+          <div style="font-size:0.84rem;margin-top:4px;">Try another spelling or clear the search to see all tables.</div>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = filtered.map(t => {
+      const isFree = t.status === "available";
+      const displayGuest = isFree ? t.guest : highlightMatch(t.guest, query);
+      return `
+        <div class="table-card ${isFree ? "available" : ""}">
+          <div class="table-left">
+            <div class="table-badge">
+              <span>${t.id}</span>
+              <small>${t.seats} pax</small>
+            </div>
+            <div class="table-info">
+              <div class="table-guest">${displayGuest}</div>
+              <div class="table-meta">${isFree ? "Ready for immediate seating" : `${t.pax} guests • ${t.time}`}</div>
+            </div>
+          </div>
+          ${isFree
+            ? `<button type="button" class="btn-take-order" onclick="startOrderForTable('${t.id}')">Take Order →</button>`
+            : `<span class="status-pill reserved">Reserved</span>`
+          }
+        </div>
+      `;
+    }).join("");
+  }
+
+  const searchInput = document.getElementById("guestSearchInput");
+  const clearSearchBtn = document.getElementById("clearSearchBtn");
+
+  searchInput.addEventListener("input", () => {
+    const val = searchInput.value;
+    clearSearchBtn.classList.toggle("visible", val.length > 0);
+    renderTables(val);
+  });
+
+  clearSearchBtn.addEventListener("click", () => {
+    searchInput.value = "";
+    clearSearchBtn.classList.remove("visible");
+    renderTables("");
+    searchInput.focus();
+  });
+
+  window.startOrderForTable = function(tableId) {
+    document.getElementById("tableSelect").value = tableId;
+    document.getElementById("summaryTable").textContent = tableId;
+    switchTab("tab-order");
+  };
+
+  // Render Order Pad (Tab 3)
+  function renderOrderPad() {
+    const select = document.getElementById("tableSelect");
+    select.innerHTML = TABLES.map(t => {
+      const label = t.status === "available"
+        ? `${t.id} (${t.seats} Seats) — FREE`
+        : `${t.id} (${t.seats} Seats) — ${t.guest}`;
+      return `<option value="${t.id}" ${t.id === "T-03" ? "selected" : ""}>${label}</option>`;
+    }).join("");
+
+    select.addEventListener("change", () => {
+      document.getElementById("summaryTable").textContent = select.value;
+    });
+
+    const container = document.getElementById("order-items-container");
+    const categories = ["Main Dishes", "Desserts", "Drinks"];
+
+    container.innerHTML = categories.map(cat => {
+      const items = MENU_ITEMS.filter(i => i.category === cat);
+      return `
+        <div class="section-title"><span>${cat}</span></div>
+        ${items.map(item => `
+          <div class="order-item-row ${item.specialty ? "specialty" : ""}">
+            <div class="order-item-details">
+              ${item.specialty ? `<div class="specialty-tag">⭐ House Specialty</div>` : ""}
+              <div class="item-name">${item.name}</div>
+              <div class="item-price">${formatMoney(item.price)}</div>
+            </div>
+            <div class="qty-controls">
+              <button type="button" class="qty-btn" onclick="updateQty('${item.id}', -1)">−</button>
+              <span class="qty-val" id="qty-${item.id}">0</span>
+              <button type="button" class="qty-btn plus" onclick="updateQty('${item.id}', 1)">+</button>
+            </div>
+          </div>
+        `).join("")}
+      `;
+    }).join("");
+  }
+
+  window.updateQty = function(itemId, delta) {
+    const current = cart[itemId] || 0;
+    const next = Math.max(0, current + delta);
+    if (next === 0) {
+      delete cart[itemId];
+    } else {
+      cart[itemId] = next;
+    }
+    document.getElementById(`qty-${itemId}`).textContent = next;
+    updateOrderSummary();
+  };
+
+  function updateOrderSummary() {
+    let count = 0;
+    let total = 0;
+    Object.entries(cart).forEach(([id, qty]) => {
+      const item = MENU_ITEMS.find(i => i.id === id);
+      if (item) {
+        count += qty;
+        total += item.price * qty;
+      }
+    });
+    document.getElementById("summaryCount").textContent = count;
+    document.getElementById("summaryTotal").textContent = formatMoney(total);
+  }
+
+  // Submit Order
+  document.getElementById("submitOrderBtn").addEventListener("click", () => {
+    const entries = Object.entries(cart);
+    if (entries.length === 0) {
+      showToast("Please select at least 1 item first");
+      return;
+    }
+
+    const tableId = document.getElementById("tableSelect").value;
+    const notes = document.getElementById("orderNotes").value.trim();
+    let total = 0;
+
+    const items = entries.map(([id, qty]) => {
+      const item = MENU_ITEMS.find(i => i.id === id);
+      const lineTotal = item.price * qty;
+      total += lineTotal;
+      return { name: item.name, qty, price: item.price, lineTotal };
+    });
+
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+    submittedOrders.unshift({
+      id: Date.now(),
+      table: tableId,
+      time: timeStr,
+      items,
+      notes,
+      total
+    });
+
+    saveOrders();
+
+    // Reset cart
+    cart = {};
+    MENU_ITEMS.forEach(i => {
+      const el = document.getElementById(`qty-${i.id}`);
+      if (el) el.textContent = "0";
+    });
+    document.getElementById("orderNotes").value = "";
+    updateOrderSummary();
+
+    renderSubmittedOrders();
+    showToast(`Order for ${tableId} saved!`);
+    switchTab("tab-submitted");
+  });
+
+  // Render Submitted Orders (Tab 4)
+  function renderSubmittedOrders() {
+    const container = document.getElementById("submitted-container");
+    document.getElementById("submittedBadge").textContent = submittedOrders.length;
+    document.getElementById("submittedCountHeader").textContent = submittedOrders.length;
+
+    if (submittedOrders.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <div style="font-size:2rem;margin-bottom:6px;">🧾</div>
+          <strong>No orders submitted yet</strong>
+          <div style="font-size:0.84rem;margin-top:4px;">Use the Order Pad tab to take a table's order.</div>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = submittedOrders.map(order => `
+      <div class="submitted-card">
+        <div class="submitted-header">
+          <span class="submitted-table">Table ${order.table}</span>
+          <span class="submitted-time">Submitted at ${order.time}</span>
+        </div>
+        ${order.items.map(i => `
+          <div class="submitted-line">
+            <span><strong>${i.qty}×</strong> ${i.name}</span>
+            <span>${formatMoney(i.lineTotal)}</span>
+          </div>
+        `).join("")}
+        ${order.notes ? `<div class="submitted-note"><strong>Note:</strong> ${order.notes}</div>` : ""}
+        <div class="submitted-footer">
+          <span>Order Total</span>
+          <span>${formatMoney(order.total)}</span>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  document.getElementById("clearOrdersBtn").addEventListener("click", () => {
+    if (submittedOrders.length === 0) return;
+    submittedOrders = [];
+    saveOrders();
+    renderSubmittedOrders();
+    showToast("All submitted orders cleared");
+  });
+
   // Initialize App
+  loadOrders();
   renderMenu();
-  renderReservations();
-  populateTableSelect();
+  renderTables();
   renderOrderPad();
   renderSubmittedOrders();
 </script>
