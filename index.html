@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Delectable Foods — Staff & Service App</title>
 <style>
   :root {
@@ -29,23 +31,33 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  body {
+  html, body {
     margin: 0;
     padding: 0;
+    height: 100%;
+    overflow: hidden;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background-color: var(--bg);
     color: var(--text);
-    padding-bottom: 92px;
     line-height: 1.4;
+  }
+
+  /* App Shell: keeps header & bottom nav locked inside visible Safari viewport */
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    width: 100%;
+    overflow: hidden;
   }
 
   /* Header */
   .app-header {
+    flex-shrink: 0;
     background: var(--primary);
     color: #FFFDF9;
-    padding: 14px 16px 12px;
-    position: sticky;
-    top: 0;
+    padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
     z-index: 50;
     box-shadow: 0 2px 10px rgba(0,0,0,0.12);
   }
@@ -54,6 +66,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    max-width: 760px;
+    margin: 0 auto;
   }
 
   .brand-title {
@@ -80,18 +94,29 @@
     font-size: 12px;
     font-weight: 600;
     color: #FFF;
+    white-space: nowrap;
   }
 
   /* Onboarding Tip Banner */
   .guide-banner {
+    flex-shrink: 0;
     background: #FFF9EE;
     border-bottom: 1px solid var(--accent-border);
-    padding: 10px 16px;
+    padding: 9px 16px;
     font-size: 13px;
     color: #5C431C;
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
+  }
+
+  .guide-inner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 760px;
+    width: 100%;
   }
 
   .guide-icon {
@@ -99,11 +124,25 @@
     flex-shrink: 0;
   }
 
-  /* Main Container */
+  /* Scrollable Main Area */
+  .scroll-area {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+  }
+
   .container {
     max-width: 600px;
     margin: 0 auto;
-    padding: 14px 14px 24px;
+    padding: 14px 14px 28px;
+  }
+
+  @media (min-width: 768px) {
+    .container {
+      max-width: 760px;
+      padding: 18px 20px 32px;
+    }
   }
 
   .tab-panel {
@@ -196,7 +235,7 @@
     margin-top: 4px;
   }
 
-  /* Search Box */
+  /* Search Box (16px font prevents iOS Safari auto-zoom) */
   .search-wrap {
     position: relative;
     margin-bottom: 12px;
@@ -205,13 +244,14 @@
   .search-input {
     width: 100%;
     padding: 12px 38px 12px 36px;
-    font-size: 15px;
+    font-size: 16px;
     border: 1.5px solid var(--border);
     border-radius: 12px;
     background: #FFF;
     color: var(--text);
     box-shadow: var(--shadow);
     outline: none;
+    -webkit-appearance: none;
   }
 
   .search-input:focus {
@@ -236,8 +276,8 @@
     background: #E4DCD1;
     border: none;
     color: var(--text);
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
     font-size: 12px;
     font-weight: 700;
@@ -435,8 +475,8 @@
   }
 
   .qty-btn {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
     border-radius: 8px;
     border: 1.5px solid var(--border);
     background: #FAF6F0;
@@ -465,7 +505,7 @@
   .notes-input {
     width: 100%;
     padding: 10px 12px;
-    font-size: 14px;
+    font-size: 16px;
     border: 1.5px solid var(--border);
     border-radius: 10px;
     font-family: inherit;
@@ -583,12 +623,10 @@
     cursor: pointer;
   }
 
-  /* Bottom Navigation */
+  /* Bottom Navigation — anchored in flex shell so Safari toolbar never hides it */
   .bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
+    flex-shrink: 0;
+    width: 100%;
     background: #FFFFFF;
     border-top: 1px solid var(--border);
     display: grid;
@@ -607,8 +645,9 @@
     justify-content: center;
     gap: 3px;
     padding: 6px 2px;
+    min-height: 48px;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
     cursor: pointer;
     position: relative;
@@ -625,8 +664,8 @@
 
   .nav-badge {
     position: absolute;
-    top: 2px;
-    right: 18%;
+    top: 3px;
+    right: calc(50% - 22px);
     background: var(--primary);
     color: #FFF;
     font-size: 10px;
@@ -642,7 +681,7 @@
 
   .toast {
     position: fixed;
-    top: 76px;
+    top: calc(74px + env(safe-area-inset-top));
     left: 50%;
     transform: translateX(-50%);
     background: #1B6B3A;
@@ -654,19 +693,20 @@
     box-shadow: 0 4px 14px rgba(0,0,0,0.2);
     z-index: 200;
     display: none;
+    white-space: nowrap;
   }
 
   /* Allergen Tools */
   .allergen-tools { background:#FFFDF9; border:1px solid var(--accent-border); border-radius:12px; padding:12px; margin:4px 0 14px; }
   .allergen-tools-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
   .allergen-tools .tools-title { font-size:13px; font-weight:800; color:var(--primary); }
-  .allergen-clear-btn { background:none; border:1px solid var(--accent-border); border-radius:8px; color:var(--primary); font-size:11px; font-weight:700; padding:3px 8px; cursor:pointer; display:none; }
+  .allergen-clear-btn { background:none; border:1px solid var(--accent-border); border-radius:8px; color:var(--primary); font-size:11px; font-weight:700; padding:4px 9px; cursor:pointer; display:none; }
   .allergen-search-wrap { position:relative; }
-  .allergen-search { width:100%; padding:11px 34px 11px 12px; font-size:15px; border:1.5px solid var(--border); border-radius:10px; background:#fff; color:var(--text); outline:none; }
+  .allergen-search { width:100%; padding:11px 36px 11px 12px; font-size:16px; border:1.5px solid var(--border); border-radius:10px; background:#fff; color:var(--text); outline:none; -webkit-appearance:none; }
   .allergen-search:focus { border-color:var(--primary); }
-  .allergen-input-clear { position:absolute; right:8px; top:50%; transform:translateY(-50%); background:#E4DCD1; border:none; color:var(--text); width:22px; height:22px; border-radius:50%; font-size:12px; font-weight:700; cursor:pointer; display:none; align-items:center; justify-content:center; }
+  .allergen-input-clear { position:absolute; right:8px; top:50%; transform:translateY(-50%); background:#E4DCD1; border:none; color:var(--text); width:24px; height:24px; border-radius:50%; font-size:12px; font-weight:700; cursor:pointer; display:none; align-items:center; justify-content:center; }
   .allergen-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
-  .allergen-chip { border:1px solid var(--accent-border); border-radius:18px; padding:6px 10px; background:#fff7e8; color:#674719; font-size:12px; font-weight:700; cursor:pointer; }
+  .allergen-chip { border:1px solid var(--accent-border); border-radius:18px; padding:7px 11px; background:#fff7e8; color:#674719; font-size:12.5px; font-weight:700; cursor:pointer; }
   .allergen-chip.active { background:var(--primary); color:#fff; border-color:var(--primary); }
   .safe-mode-row { display:flex; align-items:center; gap:8px; margin-top:10px; font-size:13px; font-weight:700; color:var(--text); cursor:pointer; }
   .safe-mode-row input { width:18px; height:18px; accent-color:var(--primary); flex-shrink:0; }
@@ -676,150 +716,155 @@
   .allergen-empty { font-size:12px; color:var(--free-text); font-weight:600; }
   .menu-empty { text-align:center; color:var(--muted); padding:20px; background:#fff; border:1px dashed var(--border); border-radius:12px; }
   .order-filter-status { font-size:12px; color:var(--text); margin-top:4px; }
-
 </style>
 </head>
 <body>
 
-<header class="app-header">
-  <div class="header-top">
-    <div>
-      <h1 class="brand-title">Delectable Foods</h1>
-      <div class="brand-sub">Est. 2008 &bull; Staff Service App</div>
+<div class="app-shell">
+  <header class="app-header">
+    <div class="header-top">
+      <div>
+        <h1 class="brand-title">Delectable Foods</h1>
+        <div class="brand-sub">Est. 2008 &bull; Staff Service App</div>
+      </div>
+      <div class="status-pill" id="headerFreeBadge">2 Tables Free</div>
     </div>
-    <div class="status-pill" id="headerFreeBadge">2 Tables Free</div>
+  </header>
+
+  <div class="guide-banner" id="guideBanner">
+    <div class="guide-inner">
+      <span class="guide-icon">&#128161;</span>
+      <span id="guideText">Browse the halal-friendly menu. Search or filter by one or more allergens; gold-highlighted items are Today's Specialties of the House.</span>
+    </div>
   </div>
-</header>
 
-<div class="guide-banner" id="guideBanner">
-  <span class="guide-icon">&#128161;</span>
-  <span id="guideText">Browse the halal-friendly menu. Search or filter by one or more allergens; gold-highlighted items are Today's Specialties of the House.</span>
+  <div class="toast" id="toast">Order saved to Submitted Orders!</div>
+
+  <div class="scroll-area" id="scrollArea">
+    <main class="container">
+
+      <!-- TAB 1: MENU -->
+      <section id="tab-menu" class="tab-panel active">
+        <div class="allergen-tools" id="menuAllergenTools">
+          <div class="allergen-tools-head">
+            <div class="tools-title">Allergen Search &amp; Filter (Multi-Select)</div>
+            <button type="button" class="allergen-clear-btn" id="clearAllergensBtn">Clear All</button>
+          </div>
+          <div class="allergen-search-wrap">
+            <input type="search" class="allergen-search" id="allergenSearchInput" placeholder='Search allergens (e.g. "eggs, peanut, soy")' autocomplete="off">
+            <button type="button" class="allergen-input-clear" id="allergenInputClear" title="Clear allergen search">&#10005;</button>
+          </div>
+          <div class="allergen-chips" id="allergenChips">
+            <button type="button" class="allergen-chip" data-allergen="Peanuts">Peanuts</button>
+            <button type="button" class="allergen-chip" data-allergen="Eggs">Eggs</button>
+            <button type="button" class="allergen-chip" data-allergen="Shellfish / Crustaceans">Shellfish</button>
+            <button type="button" class="allergen-chip" data-allergen="Fish / Anchovies">Fish</button>
+            <button type="button" class="allergen-chip" data-allergen="Gluten / Wheat">Gluten</button>
+            <button type="button" class="allergen-chip" data-allergen="Soy">Soy</button>
+            <button type="button" class="allergen-chip" data-allergen="Dairy / Milk">Milk</button>
+            <button type="button" class="allergen-chip" data-allergen="Sesame">Sesame</button>
+          </div>
+          <label class="safe-mode-row"><input type="checkbox" id="allergenSafeMode"> Allergen-Free Safe Mode — exclude items containing any selected allergen</label>
+          <div class="allergen-note">Separate multiple allergens with commas or tap multiple tags above. Always confirm recipes, substitutions and cross-contact risks with the kitchen before serving guests with allergies.</div>
+        </div>
+        <div id="menuResults"></div>
+      </section>
+
+      <!-- TAB 2: RESERVATIONS & TABLES -->
+      <section id="tab-tables" class="tab-panel">
+        <div class="res-summary-grid">
+          <div class="stat-box">
+            <div class="stat-num" id="statReserved">8</div>
+            <div class="stat-label">Filled Reservations</div>
+          </div>
+          <div class="stat-box free-highlight">
+            <div class="stat-num" id="statFree">2</div>
+            <div class="stat-label">Available Tables</div>
+          </div>
+        </div>
+
+        <div class="search-wrap">
+          <span class="search-icon">&#128269;</span>
+          <input type="text" id="guestSearchInput" class="search-input" placeholder="Search guest first or last name..." autocomplete="off">
+          <button type="button" id="guestSearchClear" class="search-clear" title="Clear search">&#10005;</button>
+        </div>
+
+        <div id="tablesListContainer"></div>
+      </section>
+
+      <!-- TAB 3: ORDER PAD -->
+      <section id="tab-order" class="tab-panel">
+        <div class="step-box">
+          <label class="step-label" for="orderTableSelect">Step 1: Select Table Number</label>
+          <select id="orderTableSelect" class="table-select"></select>
+        </div>
+
+        <div class="specialty-callout">
+          <div class="specialty-callout-title">&#11088; Today's Specialties of the House</div>
+          <div class="specialty-callout-text">All listed menu items are halal-friendly. Remember to recommend <strong>Signature Nyonya Laksa ($7.50)</strong> &amp; <strong>Chendol ($4.00)</strong>!</div>
+        </div>
+
+        <span class="step-label" style="margin-left:2px;">Step 2: Select Menu Items</span>
+        <div class="allergen-tools" id="orderAllergenTools">
+          <div class="allergen-tools-head">
+            <div class="tools-title">Allergen Filter for Order Pad</div>
+            <button type="button" class="allergen-clear-btn" id="orderClearAllergensBtn">Clear Filter</button>
+          </div>
+          <div class="order-filter-status" id="orderAllergenStatus">No active allergen filter. Configure on the Menu tab.</div>
+        </div>
+
+        <div id="orderMenuContainer"></div>
+
+        <div class="step-box" style="margin-top:14px;">
+          <label class="step-label" for="orderNotes">Special Kitchen Notes (Optional)</label>
+          <textarea id="orderNotes" class="notes-input" rows="2" placeholder="e.g., Less spicy, no beansprouts, extra chili..."></textarea>
+        </div>
+
+        <div class="summary-panel">
+          <span class="step-label">Step 3: Order Summary</span>
+          <div id="orderSummaryList">
+            <div style="color:var(--muted); font-size:13px;">No items selected yet.</div>
+          </div>
+          <div class="summary-total">
+            <span>Total (SGD)</span>
+            <span id="orderTotalAmount">$0.00</span>
+          </div>
+          <button type="button" class="submit-btn" id="submitOrderBtn" disabled>Submit Order</button>
+        </div>
+      </section>
+
+      <!-- TAB 4: SUBMITTED ORDERS -->
+      <section id="tab-submitted" class="tab-panel">
+        <div class="section-head" style="margin-top:4px;">
+          <h2 class="section-title">Submitted Orders</h2>
+          <button type="button" class="clear-all-btn" id="clearOrdersBtn">Clear History</button>
+        </div>
+        <div id="submittedOrdersContainer"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="App sections">
+    <button type="button" class="nav-btn active" data-tab="menu" id="nav-menu">
+      <span class="nav-icon">&#128214;</span>
+      <span>Menu</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="tables" id="nav-tables">
+      <span class="nav-icon">&#129681;</span>
+      <span>Tables</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="order" id="nav-order">
+      <span class="nav-icon">&#128221;</span>
+      <span>Order Pad</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="submitted" id="nav-submitted">
+      <span class="nav-icon">&#9989;</span>
+      <span>Submitted</span>
+      <span class="nav-badge" id="submittedBadge">0</span>
+    </button>
+  </nav>
 </div>
-
-<div class="toast" id="toast">Order saved to Submitted Orders!</div>
-
-<main class="container">
-
-  <!-- TAB 1: MENU -->
-  <section id="tab-menu" class="tab-panel active">
-    <div class="allergen-tools" id="menuAllergenTools">
-      <div class="allergen-tools-head">
-        <div class="tools-title">Allergen Search &amp; Filter (Multi-Select)</div>
-        <button type="button" class="allergen-clear-btn" id="clearAllergensBtn">Clear All</button>
-      </div>
-      <div class="allergen-search-wrap">
-        <input type="search" class="allergen-search" id="allergenSearchInput" placeholder='Search multiple allergens (e.g. "eggs, peanut, soy")' autocomplete="off">
-        <button type="button" class="allergen-input-clear" id="allergenInputClear" title="Clear allergen search">&#10005;</button>
-      </div>
-      <div class="allergen-chips" id="allergenChips">
-        <button type="button" class="allergen-chip" data-allergen="Peanuts">Peanuts</button>
-        <button type="button" class="allergen-chip" data-allergen="Eggs">Eggs</button>
-        <button type="button" class="allergen-chip" data-allergen="Shellfish / Crustaceans">Shellfish</button>
-        <button type="button" class="allergen-chip" data-allergen="Fish / Anchovies">Fish</button>
-        <button type="button" class="allergen-chip" data-allergen="Gluten / Wheat">Gluten</button>
-        <button type="button" class="allergen-chip" data-allergen="Soy">Soy</button>
-        <button type="button" class="allergen-chip" data-allergen="Dairy / Milk">Milk</button>
-        <button type="button" class="allergen-chip" data-allergen="Sesame">Sesame</button>
-      </div>
-      <label class="safe-mode-row"><input type="checkbox" id="allergenSafeMode"> Allergen-Free Safe Mode — exclude items containing any selected allergen</label>
-      <div class="allergen-note">Separate multiple allergens with commas or tap multiple tags above. Always confirm recipes, substitutions and cross-contact risks with the kitchen before serving guests with allergies.</div>
-    </div>
-    <div id="menuResults"></div>
-  </section>
-
-  <!-- TAB 2: RESERVATIONS & TABLES -->
-  <section id="tab-tables" class="tab-panel">
-    <div class="res-summary-grid">
-      <div class="stat-box">
-        <div class="stat-num" id="statReserved">8</div>
-        <div class="stat-label">Filled Reservations</div>
-      </div>
-      <div class="stat-box free-highlight">
-        <div class="stat-num" id="statFree">2</div>
-        <div class="stat-label">Available Tables</div>
-      </div>
-    </div>
-
-    <div class="search-wrap">
-      <span class="search-icon">&#128269;</span>
-      <input type="text" id="guestSearchInput" class="search-input" placeholder="Search guest first or last name..." autocomplete="off">
-      <button type="button" id="guestSearchClear" class="search-clear" title="Clear search">&#10005;</button>
-    </div>
-
-    <div id="tablesListContainer"></div>
-  </section>
-
-  <!-- TAB 3: ORDER PAD -->
-  <section id="tab-order" class="tab-panel">
-    <div class="step-box">
-      <label class="step-label" for="orderTableSelect">Step 1: Select Table Number</label>
-      <select id="orderTableSelect" class="table-select"></select>
-    </div>
-
-    <div class="specialty-callout">
-      <div class="specialty-callout-title">&#11088; Today's Specialties of the House</div>
-      <div class="specialty-callout-text">All listed menu items are halal-friendly. Remember to recommend <strong>Signature Nyonya Laksa ($7.50)</strong> &amp; <strong>Chendol ($4.00)</strong>!</div>
-    </div>
-
-    <span class="step-label" style="margin-left:2px;">Step 2: Select Menu Items</span>
-    <div class="allergen-tools" id="orderAllergenTools">
-      <div class="allergen-tools-head">
-        <div class="tools-title">Allergen Filter for Order Pad</div>
-        <button type="button" class="allergen-clear-btn" id="orderClearAllergensBtn">Clear Filter</button>
-      </div>
-      <div class="order-filter-status" id="orderAllergenStatus">No active allergen filter. Configure on the Menu tab.</div>
-    </div>
-
-    <div id="orderMenuContainer"></div>
-
-    <div class="step-box" style="margin-top:14px;">
-      <label class="step-label" for="orderNotes">Special Kitchen Notes (Optional)</label>
-      <textarea id="orderNotes" class="notes-input" rows="2" placeholder="e.g., Less spicy, no beansprouts, extra chili..."></textarea>
-    </div>
-
-    <div class="summary-panel">
-      <span class="step-label">Step 3: Order Summary</span>
-      <div id="orderSummaryList">
-        <div style="color:var(--muted); font-size:13px;">No items selected yet.</div>
-      </div>
-      <div class="summary-total">
-        <span>Total (SGD)</span>
-        <span id="orderTotalAmount">$0.00</span>
-      </div>
-      <button type="button" class="submit-btn" id="submitOrderBtn" disabled>Submit Order</button>
-    </div>
-  </section>
-
-  <!-- TAB 4: SUBMITTED ORDERS -->
-  <section id="tab-submitted" class="tab-panel">
-    <div class="section-head" style="margin-top:4px;">
-      <h2 class="section-title">Submitted Orders</h2>
-      <button type="button" class="clear-all-btn" id="clearOrdersBtn">Clear History</button>
-    </div>
-    <div id="submittedOrdersContainer"></div>
-  </section>
-
-</main>
-
-<nav class="bottom-nav">
-  <button type="button" class="nav-btn active" data-tab="menu" id="nav-menu">
-    <span class="nav-icon">&#128214;</span>
-    <span>Menu</span>
-  </button>
-  <button type="button" class="nav-btn" data-tab="tables" id="nav-tables">
-    <span class="nav-icon">&#129681;</span>
-    <span>Tables</span>
-  </button>
-  <button type="button" class="nav-btn" data-tab="order" id="nav-order">
-    <span class="nav-icon">&#128221;</span>
-    <span>Order Pad</span>
-  </button>
-  <button type="button" class="nav-btn" data-tab="submitted" id="nav-submitted">
-    <span class="nav-icon">&#9989;</span>
-    <span>Submitted</span>
-    <span class="nav-badge" id="submittedBadge">0</span>
-  </button>
-</nav>
 
 <script id="data-menu" type="application/json">[{"id":"m1","category":"Main Dishes","name":"Hainanese Chicken Rice","price":6.5,"desc":"Poached or roasted chicken served with fragrant chicken-fat rice, ginger-garlic paste, chili sauce, and clear soup.","specialty":false,"allergens":["Soy","Sesame"],"dietary":["Halal"]},{"id":"m2","category":"Main Dishes","name":"Signature Nyonya Laksa","price":7.5,"desc":"Thick rice vermicelli in a spicy coconut curry broth with prawns, fishcake, bean sprouts, and tau pok.","specialty":true,"allergens":["Shellfish / Crustaceans","Fish / Anchovies","Gluten / Wheat","Soy"],"dietary":["Halal"]},{"id":"m3","category":"Main Dishes","name":"Nasi Lemak Royale","price":7.0,"desc":"Pandan-infused coconut rice with crispy fried chicken wing, sambal, fried egg, roasted peanuts, and ikan bilis.","specialty":false,"allergens":["Peanuts","Fish / Anchovies","Eggs"],"dietary":["Halal"]},{"id":"m5","category":"Main Dishes","name":"Fried Carrot Cake (Black or White)","price":5.5,"desc":"Wok-fried radish cake cubes with egg, preserved radish (chai poh), and garlic.","specialty":false,"allergens":["Eggs","Soy"],"dietary":["Halal","Vegetarian"]},{"id":"m6","category":"Main Dishes","name":"Gado-Gado","price":6.5,"desc":"Indonesian-style vegetable salad with peanut sauce, tofu, and tempeh.","specialty":false,"allergens":["Peanuts","Eggs","Soy"],"dietary":["Halal","Vegetarian"]},{"id":"m7","category":"Main Dishes","name":"Mutton Murtabak","price":8.5,"desc":"Seasoned mutton filling wrapped in pan-fried dough, served with curry sauce.","specialty":false,"allergens":["Eggs","Gluten / Wheat"],"dietary":["Halal","Indian"]},{"id":"m8","category":"Main Dishes","name":"Nasi Briyani (Chicken)","price":8.5,"desc":"Fragrant spiced basmati rice served with chicken; prepared with ghee and yogurt.","specialty":false,"allergens":["Dairy / Milk"],"dietary":["Halal","Indian"]},{"id":"d1","category":"Desserts","name":"Chendol","price":4.0,"desc":"Shaved ice topped with pandan green jelly, red beans, rich coconut milk, and gula melaka (palm sugar) syrup.","specialty":true,"allergens":[],"dietary":["Halal","Vegetarian"]},{"id":"d2","category":"Desserts","name":"Ice Kachang","price":4.0,"desc":"Mountain of shaved ice drizzled with rose and palm sugar syrups over red beans, sweet corn, grass jelly, and attap chee.","specialty":false,"allergens":[],"dietary":["Halal","Vegetarian"]},{"id":"d3","category":"Desserts","name":"Pulut Hitam (Black Glutinous Rice)","price":4.5,"desc":"Warm, sweet black glutinous rice porridge finished with a swirl of salted coconut cream.","specialty":false,"allergens":[],"dietary":["Halal","Vegetarian"]},{"id":"d4","category":"Desserts","name":"Tau Suan with You Tiao","price":3.5,"desc":"Warm split mung bean dessert soup served with crispy fried dough fritters.","specialty":false,"allergens":["Gluten / Wheat"],"dietary":["Halal","Vegetarian"]},{"id":"d5","category":"Desserts","name":"Mango Pomelo Sago","price":5.5,"desc":"Chilled mango puree with fresh mango cubes, pomelo sacs, and pearl sago.","specialty":false,"allergens":[],"dietary":["Halal","Vegetarian"]},{"id":"b1","category":"Drinks","name":"Kopi / Teh (Hot)","price":2.2,"desc":"Traditional Nanyang hot coffee or pulled milk tea sweetened with condensed milk.","specialty":false,"allergens":["Dairy / Milk"],"dietary":["Halal","Vegetarian"]},{"id":"b1i","category":"Drinks","name":"Kopi / Teh (Iced)","price":2.8,"desc":"Traditional Nanyang iced coffee or pulled milk tea sweetened with condensed milk.","specialty":false,"allergens":["Dairy / Milk"],"dietary":["Halal","Vegetarian"]},{"id":"b2","category":"Drinks","name":"Yuan Yang (Hot)","price":2.5,"desc":"Classic hot local blend of coffee and milk tea.","specialty":false,"allergens":["Dairy / Milk"],"dietary":["Halal","Vegetarian"]},{"id":"b2i","category":"Drinks","name":"Yuan Yang (Iced)","price":3.0,"desc":"Classic iced local blend of coffee and milk tea.","specialty":false,"allergens":["Dairy / Milk"],"dietary":["Halal","Vegetarian"]},{"id":"b3","category":"Drinks","name":"Iced Calamansi Juice","price":2.8,"desc":"Freshly squeezed local lime juice with a sweet-tangy balance.","specialty":false,"allergens":[],"dietary":["Halal","Vegetarian"]},{"id":"b4","category":"Drinks","name":"Iced Bandung","price":3.0,"desc":"Chilled rose-syrup milk drink.","specialty":false,"allergens":["Dairy / Milk"],"dietary":["Halal","Vegetarian"]},{"id":"b5","category":"Drinks","name":"Fresh Sugarcane Juice with Lemon","price":3.2,"desc":"Freshly pressed sugarcane juice served over ice with a squeeze of lemon.","specialty":false,"allergens":[],"dietary":["Halal","Vegetarian"]}]</script>
 <script id="data-tables" type="application/json">[{"id": "T-01", "seats": 2, "status": "reserved", "guest": "Marcus Tan", "time": "7:00 PM", "pax": 2, "notes": "Window seat requested"}, {"id": "T-02", "seats": 4, "status": "reserved", "guest": "Priya Nair", "time": "7:15 PM", "pax": 4, "notes": "1 baby chair needed"}, {"id": "T-03", "seats": 4, "status": "free", "guest": "", "time": "", "pax": 0, "notes": "Ready for walk-in"}, {"id": "T-04", "seats": 2, "status": "reserved", "guest": "Rachel Lim", "time": "7:30 PM", "pax": 2, "notes": "Celebrating anniversary"}, {"id": "T-05", "seats": 6, "status": "reserved", "guest": "David Wong & Family", "time": "7:30 PM", "pax": 6, "notes": "Pre-ordered Laksa x2"}, {"id": "T-06", "seats": 4, "status": "reserved", "guest": "Siti Aminah", "time": "8:00 PM", "pax": 3, "notes": "No peanuts"}, {"id": "T-07", "seats": 2, "status": "free", "guest": "", "time": "", "pax": 0, "notes": "Ready for walk-in"}, {"id": "T-08", "seats": 4, "status": "reserved", "guest": "Kenneth Koh", "time": "8:00 PM", "pax": 4, "notes": ""}, {"id": "T-09", "seats": 6, "status": "reserved", "guest": "Michelle Chong", "time": "8:15 PM", "pax": 5, "notes": "Birthday dessert"}, {"id": "T-10", "seats": 2, "status": "reserved", "guest": "Daniel Lee", "time": "8:30 PM", "pax": 2, "notes": ""}]</script>
@@ -887,7 +932,8 @@
     if (guideEl && GUIDE_MESSAGES[tabName]) {
       guideEl.textContent = GUIDE_MESSAGES[tabName];
     }
-    window.scrollTo(0, 0);
+    var scrollArea = document.getElementById("scrollArea");
+    if (scrollArea) scrollArea.scrollTop = 0;
   }
 
   /* Multi-allergen state & matching */
