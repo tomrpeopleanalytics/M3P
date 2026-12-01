@@ -655,6 +655,28 @@
     z-index: 200;
     display: none;
   }
+
+  /* Allergen Tools */
+  .allergen-tools { background:#FFFDF9; border:1px solid var(--accent-border); border-radius:12px; padding:12px; margin:4px 0 14px; }
+  .allergen-tools-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+  .allergen-tools .tools-title { font-size:13px; font-weight:800; color:var(--primary); }
+  .allergen-clear-btn { background:none; border:1px solid var(--accent-border); border-radius:8px; color:var(--primary); font-size:11px; font-weight:700; padding:3px 8px; cursor:pointer; display:none; }
+  .allergen-search-wrap { position:relative; }
+  .allergen-search { width:100%; padding:11px 34px 11px 12px; font-size:15px; border:1.5px solid var(--border); border-radius:10px; background:#fff; color:var(--text); outline:none; }
+  .allergen-search:focus { border-color:var(--primary); }
+  .allergen-input-clear { position:absolute; right:8px; top:50%; transform:translateY(-50%); background:#E4DCD1; border:none; color:var(--text); width:22px; height:22px; border-radius:50%; font-size:12px; font-weight:700; cursor:pointer; display:none; align-items:center; justify-content:center; }
+  .allergen-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
+  .allergen-chip { border:1px solid var(--accent-border); border-radius:18px; padding:6px 10px; background:#fff7e8; color:#674719; font-size:12px; font-weight:700; cursor:pointer; }
+  .allergen-chip.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+  .safe-mode-row { display:flex; align-items:center; gap:8px; margin-top:10px; font-size:13px; font-weight:700; color:var(--text); cursor:pointer; }
+  .safe-mode-row input { width:18px; height:18px; accent-color:var(--primary); flex-shrink:0; }
+  .allergen-note { font-size:11px; color:var(--muted); margin-top:7px; }
+  .allergen-line { font-size:12px; color:#5C431C; margin-top:7px; }
+  .allergen-label { font-weight:800; color:var(--primary); }
+  .allergen-empty { font-size:12px; color:var(--free-text); font-weight:600; }
+  .menu-empty { text-align:center; color:var(--muted); padding:20px; background:#fff; border:1px dashed var(--border); border-radius:12px; }
+  .order-filter-status { font-size:12px; color:var(--text); margin-top:4px; }
+
 </style>
 </head>
 <body>
@@ -671,7 +693,7 @@
 
 <div class="guide-banner" id="guideBanner">
   <span class="guide-icon">&#128161;</span>
-  <span id="guideText">Browse the full menu. Gold-highlighted items are Today's Specialties of the House to recommend to guests.</span>
+  <span id="guideText">Browse the halal-friendly menu. Search or filter by one or more allergens; gold-highlighted items are Today's Specialties of the House.</span>
 </div>
 
 <div class="toast" id="toast">Order saved to Submitted Orders!</div>
@@ -679,7 +701,31 @@
 <main class="container">
 
   <!-- TAB 1: MENU -->
-  <section id="tab-menu" class="tab-panel active"></section>
+  <section id="tab-menu" class="tab-panel active">
+    <div class="allergen-tools" id="menuAllergenTools">
+      <div class="allergen-tools-head">
+        <div class="tools-title">Allergen Search &amp; Filter (Multi-Select)</div>
+        <button type="button" class="allergen-clear-btn" id="clearAllergensBtn">Clear All</button>
+      </div>
+      <div class="allergen-search-wrap">
+        <input type="search" class="allergen-search" id="allergenSearchInput" placeholder='Search multiple allergens (e.g. "eggs, peanut, soy")' autocomplete="off">
+        <button type="button" class="allergen-input-clear" id="allergenInputClear" title="Clear allergen search">&#10005;</button>
+      </div>
+      <div class="allergen-chips" id="allergenChips">
+        <button type="button" class="allergen-chip" data-allergen="Peanuts">Peanuts</button>
+        <button type="button" class="allergen-chip" data-allergen="Eggs">Eggs</button>
+        <button type="button" class="allergen-chip" data-allergen="Shellfish / Crustaceans">Shellfish</button>
+        <button type="button" class="allergen-chip" data-allergen="Fish / Anchovies">Fish</button>
+        <button type="button" class="allergen-chip" data-allergen="Gluten / Wheat">Gluten</button>
+        <button type="button" class="allergen-chip" data-allergen="Soy">Soy</button>
+        <button type="button" class="allergen-chip" data-allergen="Dairy / Milk">Milk</button>
+        <button type="button" class="allergen-chip" data-allergen="Sesame">Sesame</button>
+      </div>
+      <label class="safe-mode-row"><input type="checkbox" id="allergenSafeMode"> Allergen-Free Safe Mode — exclude items containing any selected allergen</label>
+      <div class="allergen-note">Separate multiple allergens with commas or tap multiple tags above. Always confirm recipes, substitutions and cross-contact risks with the kitchen before serving guests with allergies.</div>
+    </div>
+    <div id="menuResults"></div>
+  </section>
 
   <!-- TAB 2: RESERVATIONS & TABLES -->
   <section id="tab-tables" class="tab-panel">
@@ -712,10 +758,18 @@
 
     <div class="specialty-callout">
       <div class="specialty-callout-title">&#11088; Today's Specialties of the House</div>
-      <div class="specialty-callout-text">Remember to recommend <strong>Signature Nyonya Laksa ($7.50)</strong> &amp; <strong>Chendol ($4.00)</strong> to guests!</div>
+      <div class="specialty-callout-text">All listed menu items are halal-friendly. Remember to recommend <strong>Signature Nyonya Laksa ($7.50)</strong> &amp; <strong>Chendol ($4.00)</strong>!</div>
     </div>
 
     <span class="step-label" style="margin-left:2px;">Step 2: Select Menu Items</span>
+    <div class="allergen-tools" id="orderAllergenTools">
+      <div class="allergen-tools-head">
+        <div class="tools-title">Allergen Filter for Order Pad</div>
+        <button type="button" class="allergen-clear-btn" id="orderClearAllergensBtn">Clear Filter</button>
+      </div>
+      <div class="order-filter-status" id="orderAllergenStatus">No active allergen filter. Configure on the Menu tab.</div>
+    </div>
+
     <div id="orderMenuContainer"></div>
 
     <div class="step-box" style="margin-top:14px;">
@@ -767,9 +821,9 @@
   </button>
 </nav>
 
-<script id="data-menu" type="application/json">[{"id": "m1", "category": "Main Dishes", "name": "Hainanese Chicken Rice", "price": 6.5, "desc": "Poached or roasted chicken served with fragrant chicken-fat rice, ginger-garlic paste, chili sauce, and clear soup.", "specialty": false}, {"id": "m2", "category": "Main Dishes", "name": "Signature Nyonya Laksa", "price": 7.5, "desc": "Thick rice vermicelli in a spicy coconut curry broth with prawns, fishcake, bean sprouts, and tau pok.", "specialty": true}, {"id": "m3", "category": "Main Dishes", "name": "Nasi Lemak Royale", "price": 7.0, "desc": "Pandan-infused coconut rice with crispy fried chicken wing, sambal, fried egg, roasted peanuts, and ikan bilis.", "specialty": false}, {"id": "m4", "category": "Main Dishes", "name": "Bak Kut Teh (Pork Rib Soup)", "price": 8.5, "desc": "Tender pork ribs simmered in a rich peppery garlic broth, served with steamed white rice.", "specialty": false}, {"id": "m5", "category": "Main Dishes", "name": "Fried Carrot Cake (Black or White)", "price": 5.5, "desc": "Wok-fried radish cake cubes with egg, preserved radish (chai poh), and garlic.", "specialty": false}, {"id": "d1", "category": "Desserts", "name": "Chendol", "price": 4.0, "desc": "Shaved ice topped with pandan green jelly, red beans, rich coconut milk, and gula melaka (palm sugar) syrup.", "specialty": true}, {"id": "d2", "category": "Desserts", "name": "Ice Kachang", "price": 4.0, "desc": "Mountain of shaved ice drizzled with rose and palm sugar syrups over red beans, sweet corn, grass jelly, and attap chee.", "specialty": false}, {"id": "d3", "category": "Desserts", "name": "Pulut Hitam (Black Glutinous Rice)", "price": 4.5, "desc": "Warm, sweet black glutinous rice porridge finished with a swirl of salted coconut cream.", "specialty": false}, {"id": "d4", "category": "Desserts", "name": "Tau Suan with You Tiao", "price": 3.5, "desc": "Warm split mung bean dessert soup served with crispy fried dough fritters.", "specialty": false}, {"id": "d5", "category": "Desserts", "name": "Mango Pomelo Sago", "price": 5.5, "desc": "Chilled mango puree with fresh mango cubes, pomelo sacs, and pearl sago.", "specialty": false}, {"id": "b1", "category": "Drinks", "name": "Kopi / Teh (Hot)", "price": 2.2, "desc": "Traditional Nanyang hot coffee or pulled milk tea sweetened with condensed milk.", "specialty": false}, {"id": "b1i", "category": "Drinks", "name": "Kopi / Teh (Iced)", "price": 2.8, "desc": "Traditional Nanyang iced coffee or pulled milk tea sweetened with condensed milk.", "specialty": false}, {"id": "b2", "category": "Drinks", "name": "Yuan Yang (Hot)", "price": 2.5, "desc": "Classic hot local blend of coffee and milk tea.", "specialty": false}, {"id": "b2i", "category": "Drinks", "name": "Yuan Yang (Iced)", "price": 3.0, "desc": "Classic iced local blend of coffee and milk tea.", "specialty": false}, {"id": "b3", "category": "Drinks", "name": "Iced Calamansi Juice", "price": 2.8, "desc": "Freshly squeezed local lime juice with a sweet-tangy balance.", "specialty": false}, {"id": "b4", "category": "Drinks", "name": "Iced Bandung", "price": 3.0, "desc": "Chilled rose-syrup milk drink.", "specialty": false}, {"id": "b5", "category": "Drinks", "name": "Fresh Sugarcane Juice with Lemon", "price": 3.2, "desc": "Freshly pressed sugarcane juice served over ice with a squeeze of lemon.", "specialty": false}]</script>
+<script id="data-menu" type="application/json">[{"id":"m1","category":"Main Dishes","name":"Hainanese Chicken Rice","price":6.5,"desc":"Poached or roasted chicken served with fragrant chicken-fat rice, ginger-garlic paste, chili sauce, and clear soup.","specialty":false,"allergens":["Soy","Sesame"],"dietary":["Halal"]},{"id":"m2","category":"Main Dishes","name":"Signature Nyonya Laksa","price":7.5,"desc":"Thick rice vermicelli in a spicy coconut curry broth with prawns, fishcake, bean sprouts, and tau pok.","specialty":true,"allergens":["Shellfish / Crustaceans","Fish / Anchovies","Gluten / Wheat","Soy"],"dietary":["Halal"]},{"id":"m3","category":"Main Dishes","name":"Nasi Lemak Royale","price":7.0,"desc":"Pandan-infused coconut rice with crispy fried chicken wing, sambal, fried egg, roasted peanuts, and ikan bilis.","specialty":false,"allergens":["Peanuts","Fish / Anchovies","Eggs"],"dietary":["Halal"]},{"id":"m5","category":"Main Dishes","name":"Fried Carrot Cake (Black or White)","price":5.5,"desc":"Wok-fried radish cake cubes with egg, preserved radish (chai poh), and garlic.","specialty":false,"allergens":["Eggs","Soy"],"dietary":["Halal","Vegetarian"]},{"id":"m6","category":"Main Dishes","name":"Gado-Gado","price":6.5,"desc":"Indonesian-style vegetable salad with peanut sauce, tofu, and tempeh.","specialty":false,"allergens":["Peanuts","Eggs","Soy"],"dietary":["Halal","Vegetarian"]},{"id":"m7","category":"Main Dishes","name":"Mutton Murtabak","price":8.5,"desc":"Seasoned mutton filling wrapped in pan-fried dough, served with curry sauce.","specialty":false,"allergens":["Eggs","Gluten / Wheat"],"dietary":["Halal","Indian"]},{"id":"m8","category":"Main Dishes","name":"Nasi Briyani (Chicken)","price":8.5,"desc":"Fragrant spiced basmati rice served with chicken; prepared with ghee and yogurt.","specialty":false,"allergens":["Dairy / Milk"],"dietary":["Halal","Indian"]},{"id":"d1","category":"Desserts","name":"Chendol","price":4.0,"desc":"Shaved ice topped with pandan green jelly, red beans, rich coconut milk, and gula melaka (palm sugar) syrup.","specialty":true,"allergens":[],"dietary":["Halal","Vegetarian"]},{"id":"d2","category":"Desserts","name":"Ice Kachang","price":4.0,"desc":"Mountain of shaved ice drizzled with rose and palm sugar syrups over red beans, sweet corn, grass jelly, and attap chee.","specialty":false,"allergens":[],"dietary":["Halal","Vegetarian"]},{"id":"d3","category":"Desserts","name":"Pulut Hitam (Black Glutinous Rice)","price":4.5,"desc":"Warm, sweet black glutinous rice porridge finished with a swirl of salted coconut cream.","specialty":false,"allergens":[],"dietary":["Halal","Vegetarian"]},{"id":"d4","category":"Desserts","name":"Tau Suan with You Tiao","price":3.5,"desc":"Warm split mung bean dessert soup served with crispy fried dough fritters.","specialty":false,"allergens":["Gluten / Wheat"],"dietary":["Halal","Vegetarian"]},{"id":"d5","category":"Desserts","name":"Mango Pomelo Sago","price":5.5,"desc":"Chilled mango puree with fresh mango cubes, pomelo sacs, and pearl sago.","specialty":false,"allergens":[],"dietary":["Halal","Vegetarian"]},{"id":"b1","category":"Drinks","name":"Kopi / Teh (Hot)","price":2.2,"desc":"Traditional Nanyang hot coffee or pulled milk tea sweetened with condensed milk.","specialty":false,"allergens":["Dairy / Milk"],"dietary":["Halal","Vegetarian"]},{"id":"b1i","category":"Drinks","name":"Kopi / Teh (Iced)","price":2.8,"desc":"Traditional Nanyang iced coffee or pulled milk tea sweetened with condensed milk.","specialty":false,"allergens":["Dairy / Milk"],"dietary":["Halal","Vegetarian"]},{"id":"b2","category":"Drinks","name":"Yuan Yang (Hot)","price":2.5,"desc":"Classic hot local blend of coffee and milk tea.","specialty":false,"allergens":["Dairy / Milk"],"dietary":["Halal","Vegetarian"]},{"id":"b2i","category":"Drinks","name":"Yuan Yang (Iced)","price":3.0,"desc":"Classic iced local blend of coffee and milk tea.","specialty":false,"allergens":["Dairy / Milk"],"dietary":["Halal","Vegetarian"]},{"id":"b3","category":"Drinks","name":"Iced Calamansi Juice","price":2.8,"desc":"Freshly squeezed local lime juice with a sweet-tangy balance.","specialty":false,"allergens":[],"dietary":["Halal","Vegetarian"]},{"id":"b4","category":"Drinks","name":"Iced Bandung","price":3.0,"desc":"Chilled rose-syrup milk drink.","specialty":false,"allergens":["Dairy / Milk"],"dietary":["Halal","Vegetarian"]},{"id":"b5","category":"Drinks","name":"Fresh Sugarcane Juice with Lemon","price":3.2,"desc":"Freshly pressed sugarcane juice served over ice with a squeeze of lemon.","specialty":false,"allergens":[],"dietary":["Halal","Vegetarian"]}]</script>
 <script id="data-tables" type="application/json">[{"id": "T-01", "seats": 2, "status": "reserved", "guest": "Marcus Tan", "time": "7:00 PM", "pax": 2, "notes": "Window seat requested"}, {"id": "T-02", "seats": 4, "status": "reserved", "guest": "Priya Nair", "time": "7:15 PM", "pax": 4, "notes": "1 baby chair needed"}, {"id": "T-03", "seats": 4, "status": "free", "guest": "", "time": "", "pax": 0, "notes": "Ready for walk-in"}, {"id": "T-04", "seats": 2, "status": "reserved", "guest": "Rachel Lim", "time": "7:30 PM", "pax": 2, "notes": "Celebrating anniversary"}, {"id": "T-05", "seats": 6, "status": "reserved", "guest": "David Wong & Family", "time": "7:30 PM", "pax": 6, "notes": "Pre-ordered Laksa x2"}, {"id": "T-06", "seats": 4, "status": "reserved", "guest": "Siti Aminah", "time": "8:00 PM", "pax": 3, "notes": "No peanuts"}, {"id": "T-07", "seats": 2, "status": "free", "guest": "", "time": "", "pax": 0, "notes": "Ready for walk-in"}, {"id": "T-08", "seats": 4, "status": "reserved", "guest": "Kenneth Koh", "time": "8:00 PM", "pax": 4, "notes": ""}, {"id": "T-09", "seats": 6, "status": "reserved", "guest": "Michelle Chong", "time": "8:15 PM", "pax": 5, "notes": "Birthday dessert"}, {"id": "T-10", "seats": 2, "status": "reserved", "guest": "Daniel Lee", "time": "8:30 PM", "pax": 2, "notes": ""}]</script>
-<script id="data-guides" type="application/json">{"menu": "Browse the full menu. Gold-highlighted items are Today's Specialties of the House to recommend to guests.", "tables": "Check table status or search any guest's first or last name. Green tables are currently free.", "order": "Step 1: Pick a table. Step 2: Tap + to add items (remember Today's Specialties!). Step 3: Submit order.", "submitted": "All completed orders from this device are listed below from latest to oldest."}</script>
+<script id="data-guides" type="application/json">{"menu": "Browse the halal-friendly menu. Search or filter by one or more allergens; gold-highlighted items are Today's Specialties of the House.", "tables": "Check table status or search any guest's first or last name. Green tables are currently free.", "order": "Step 1: Pick a table. Step 2: Tap + to add items (remember Today's Specialties!). Step 3: Submit order.", "submitted": "All completed orders from this device are listed below from latest to oldest."}</script>
 
 <script>
 (function() {
@@ -836,31 +890,180 @@
     window.scrollTo(0, 0);
   }
 
+  /* Multi-allergen state & matching */
+  var allergenQueries = [];
+  var safeMode = false;
+  var allergenAliases = {
+    "peanuts": ["peanut", "nut", "peanuts"],
+    "shellfish / crustaceans": ["shell", "shellfish", "crustacean", "prawn", "shrimp", "belacan"],
+    "fish / anchovies": ["fish", "anchov", "anchovies", "ikan bilis", "fishcake"],
+    "eggs": ["egg", "eggs"],
+    "gluten / wheat": ["gluten", "wheat", "flour", "you tiao", "tau pok"],
+    "soy": ["soy", "soya", "tofu", "tempeh"],
+    "dairy / milk": ["dairy", "milk", "ghee", "yogurt", "yoghurt", "condensed", "evaporated"],
+    "sesame": ["sesame"]
+  };
+
+  function parseAllergenQueries(rawInput) {
+    if (!rawInput) return [];
+    var parts = rawInput.split(/[,;]+/);
+    var result = [];
+    for (var i = 0; i < parts.length; i++) {
+      var trimmed = parts[i].trim();
+      if (trimmed) {
+        result.push(trimmed);
+      }
+    }
+    return result;
+  }
+
+  function normalizeAllergenQuery(q) {
+    var s = (q || "").trim().toLowerCase();
+    if (!s) return "";
+    var keys = Object.keys(allergenAliases);
+    for (var i = 0; i < keys.length; i++) {
+      var key = keys[i];
+      if (key.indexOf(s) !== -1 || s.indexOf(key.split(" / ")[0]) !== -1) return key;
+      var aliases = allergenAliases[key];
+      for (var j = 0; j < aliases.length; j++) {
+        if (aliases[j].indexOf(s) !== -1 || s.indexOf(aliases[j]) !== -1) return key;
+      }
+    }
+    return s;
+  }
+
+  function itemMatchesSingleAllergen(item, q) {
+    if (!q) return false;
+    var normalized = normalizeAllergenQuery(q);
+    for (var i = 0; i < item.allergens.length; i++) {
+      var a = item.allergens[i].toLowerCase();
+      if (a.indexOf(normalized) !== -1 || normalized.indexOf(a) !== -1) return true;
+      var aliases = allergenAliases[a] || [];
+      for (var j = 0; j < aliases.length; j++) {
+        if (aliases[j].indexOf(q.toLowerCase()) !== -1) return true;
+      }
+    }
+    return false;
+  }
+
+  function itemMatchesAnyAllergen(item, queries) {
+    if (!queries || queries.length === 0) return true;
+    for (var i = 0; i < queries.length; i++) {
+      if (itemMatchesSingleAllergen(item, queries[i])) return true;
+    }
+    return false;
+  }
+
+  function highlightAllergen(label, queries) {
+    var safe = escapeHtml(label);
+    if (!queries || queries.length === 0) return safe;
+    var lower = label.toLowerCase();
+    for (var qIdx = 0; qIdx < queries.length; qIdx++) {
+      var q = queries[qIdx];
+      var norm = normalizeAllergenQuery(q);
+      var terms = [q, norm];
+      var aliases = allergenAliases[norm] || [];
+      terms = terms.concat(aliases);
+      for (var i = 0; i < terms.length; i++) {
+        var term = terms[i];
+        if (!term) continue;
+        var idx = lower.indexOf(term.toLowerCase());
+        if (idx >= 0) {
+          return escapeHtml(label.slice(0, idx)) +
+            '<mark class="hl">' + escapeHtml(label.slice(idx, idx + term.length)) + '</mark>' +
+            escapeHtml(label.slice(idx + term.length));
+        }
+      }
+    }
+    return safe;
+  }
+
+  function filteredMenuItems() {
+    var result = [];
+    var hasFilter = allergenQueries.length > 0;
+    for (var i = 0; i < MENU_ITEMS.length; i++) {
+      var item = MENU_ITEMS[i];
+      if (hasFilter) {
+        var matchesAny = itemMatchesAnyAllergen(item, allergenQueries);
+        if (!safeMode && !matchesAny) continue;
+        if (safeMode && matchesAny) continue;
+      }
+      result.push(item);
+    }
+    return result;
+  }
+
+  function syncAllergenUI() {
+    var inputEl = document.getElementById("allergenSearchInput");
+    var clearInputBtn = document.getElementById("allergenInputClear");
+    var clearAllBtn = document.getElementById("clearAllergensBtn");
+    var orderClearBtn = document.getElementById("orderClearAllergensBtn");
+    var orderStatusEl = document.getElementById("orderAllergenStatus");
+    var chips = document.querySelectorAll(".allergen-chip");
+
+    var hasRawText = inputEl && inputEl.value.trim().length > 0;
+    var hasActiveFilter = allergenQueries.length > 0 || safeMode;
+
+    if (clearInputBtn) clearInputBtn.style.display = hasRawText ? "flex" : "none";
+    if (clearAllBtn) clearAllBtn.style.display = hasActiveFilter ? "inline-block" : "none";
+    if (orderClearBtn) orderClearBtn.style.display = hasActiveFilter ? "inline-block" : "none";
+
+    var normalizedQueries = allergenQueries.map(normalizeAllergenQuery);
+    for (var i = 0; i < chips.length; i++) {
+      var chipNorm = normalizeAllergenQuery(chips[i].getAttribute("data-allergen"));
+      chips[i].classList.toggle("active", normalizedQueries.indexOf(chipNorm) !== -1);
+    }
+
+    if (orderStatusEl) {
+      if (allergenQueries.length === 0) {
+        orderStatusEl.innerHTML = safeMode
+          ? "Safe Mode is checked, but no allergens are selected yet."
+          : "No active allergen filter. Configure on the Menu tab.";
+      } else {
+        var listStr = escapeHtml(allergenQueries.join(", "));
+        orderStatusEl.innerHTML = safeMode
+          ? '<strong>Safe Mode Active:</strong> Hiding items with <em>' + listStr + '</em>.'
+          : '<strong>Filtering by:</strong> Showing items containing <em>' + listStr + '</em>.';
+      }
+    }
+  }
+
   function renderMenu() {
     var categories = ["Main Dishes", "Desserts", "Drinks"];
+    var visibleItems = filteredMenuItems();
     var html = "";
     for (var c = 0; c < categories.length; c++) {
       var cat = categories[c];
       var items = [];
-      for (var i = 0; i < MENU_ITEMS.length; i++) {
-        if (MENU_ITEMS[i].category === cat) items.push(MENU_ITEMS[i]);
+      for (var i = 0; i < visibleItems.length; i++) {
+        if (visibleItems[i].category === cat) items.push(visibleItems[i]);
       }
+      if (!items.length) continue;
       html += '<div class="section-head"><h2 class="section-title">' + escapeHtml(cat) + '</h2><span class="section-count">' + items.length + ' items</span></div>';
       for (var k = 0; k < items.length; k++) {
         var item = items[k];
         html += '<div class="card' + (item.specialty ? ' specialty' : '') + '">';
-        if (item.specialty) {
-          html += '<div class="specialty-badge">&#11088; Today&#39;s Specialty of the House</div>';
-        }
-        html += '<div class="item-row">';
-        html += '<div class="item-name">' + escapeHtml(item.name) + '</div>';
-        html += '<div class="item-price">' + formatMoney(item.price) + '</div>';
-        html += '</div>';
+        if (item.specialty) html += '<div class="specialty-badge">&#11088; Today&#39;s Specialty of the House</div>';
+        html += '<div class="item-row"><div class="item-name">' + escapeHtml(item.name) + '</div><div class="item-price">' + formatMoney(item.price) + '</div></div>';
         html += '<div class="item-desc">' + escapeHtml(item.desc) + '</div>';
+        html += '<div class="allergen-line"><span class="allergen-empty">' + item.dietary.map(escapeHtml).join(' &bull; ') + '</span></div>';
+        if (item.allergens.length) {
+          html += '<div class="allergen-line"><span class="allergen-label">Contains:</span> ';
+          var labels = [];
+          for (var a = 0; a < item.allergens.length; a++) {
+            labels.push(highlightAllergen(item.allergens[a], allergenQueries));
+          }
+          html += labels.join(" &bull; ") + '</div>';
+        } else {
+          html += '<div class="allergen-line allergen-empty">No listed common allergens in the supplied allergen guide</div>';
+        }
         html += '</div>';
       }
     }
-    document.getElementById("tab-menu").innerHTML = html;
+    if (!visibleItems.length) {
+      html = '<div class="menu-empty">No menu items match this allergen filter.</div>';
+    }
+    document.getElementById("menuResults").innerHTML = html;
   }
 
   function renderTables(filterQuery) {
@@ -936,13 +1139,18 @@
 
   function renderOrderMenu() {
     var categories = ["Main Dishes", "Desserts", "Drinks"];
+    var visibleItems = filteredMenuItems();
     var html = "";
     for (var c = 0; c < categories.length; c++) {
       var cat = categories[c];
+      var catItems = [];
+      for (var i = 0; i < visibleItems.length; i++) {
+        if (visibleItems[i].category === cat) catItems.push(visibleItems[i]);
+      }
+      if (!catItems.length) continue;
       html += '<div class="section-head"><h2 class="section-title">' + escapeHtml(cat) + '</h2></div>';
-      for (var i = 0; i < MENU_ITEMS.length; i++) {
-        var item = MENU_ITEMS[i];
-        if (item.category !== cat) continue;
+      for (var k = 0; k < catItems.length; k++) {
+        var item = catItems[k];
         var qty = cart[item.id] || 0;
         html += '<div class="card order-item-card' + (item.specialty ? ' specialty' : '') + '">';
         html += '<div style="flex:1;">';
@@ -951,6 +1159,8 @@
         }
         html += '<div class="item-name">' + escapeHtml(item.name) + '</div>';
         html += '<div class="item-price" style="font-size:13px; margin-top:2px;">' + formatMoney(item.price) + '</div>';
+        html += '<div class="allergen-line allergen-empty">' + item.dietary.map(escapeHtml).join(' &bull; ') + '</div>';
+        html += '<div class="allergen-line">' + (item.allergens.length ? '<span class="allergen-label">Contains:</span> ' + item.allergens.map(function(a){ return highlightAllergen(a, allergenQueries); }).join(' &bull; ') : '<span class="allergen-empty">No listed common allergens</span>') + '</div>';
         html += '</div>';
         html += '<div class="qty-controls">';
         html += '<button type="button" class="qty-btn minus" data-id="' + escapeHtml(item.id) + '" data-delta="-1">&minus;</button>';
@@ -959,6 +1169,9 @@
         html += '</div>';
         html += '</div>';
       }
+    }
+    if (!visibleItems.length) {
+      html = '<div class="menu-empty">No menu items match the active allergen filter.</div>';
     }
     document.getElementById("orderMenuContainer").innerHTML = html;
   }
@@ -1052,6 +1265,23 @@
     }, 2200);
   }
 
+  function refreshAllergenViews() {
+    syncAllergenUI();
+    renderMenu();
+    renderOrderMenu();
+    updateOrderSummary();
+  }
+
+  function clearAllAllergenFilters() {
+    var inputEl = document.getElementById("allergenSearchInput");
+    var safeModeEl = document.getElementById("allergenSafeMode");
+    if (inputEl) inputEl.value = "";
+    if (safeModeEl) safeModeEl.checked = false;
+    allergenQueries = [];
+    safeMode = false;
+    refreshAllergenViews();
+  }
+
   // Event Listeners
   var navButtons = document.querySelectorAll(".nav-btn");
   for (var n = 0; n < navButtons.length; n++) {
@@ -1143,7 +1373,75 @@
     showToast("Order history cleared");
   });
 
+  // Multi-allergen search, quick chips and safe-mode controls
+  var allergenInput = document.getElementById("allergenSearchInput");
+  var safeModeInput = document.getElementById("allergenSafeMode");
+  var allergenChips = document.getElementById("allergenChips");
+  var allergenInputClear = document.getElementById("allergenInputClear");
+  var clearAllergensBtn = document.getElementById("clearAllergensBtn");
+  var orderClearAllergensBtn = document.getElementById("orderClearAllergensBtn");
+
+  if (allergenInput) {
+    allergenInput.addEventListener("input", function() {
+      allergenQueries = parseAllergenQueries(this.value);
+      refreshAllergenViews();
+    });
+  }
+
+  if (allergenInputClear) {
+    allergenInputClear.addEventListener("click", function() {
+      allergenInput.value = "";
+      allergenQueries = [];
+      refreshAllergenViews();
+      allergenInput.focus();
+    });
+  }
+
+  if (clearAllergensBtn) {
+    clearAllergensBtn.addEventListener("click", clearAllAllergenFilters);
+  }
+
+  if (orderClearAllergensBtn) {
+    orderClearAllergensBtn.addEventListener("click", clearAllAllergenFilters);
+  }
+
+  if (safeModeInput) {
+    safeModeInput.addEventListener("change", function() {
+      safeMode = this.checked;
+      refreshAllergenViews();
+    });
+  }
+
+  if (allergenChips) {
+    allergenChips.addEventListener("click", function(e) {
+      var chip = e.target.closest(".allergen-chip");
+      if (!chip) return;
+      var chipLabel = chip.textContent.trim();
+      var chipNorm = normalizeAllergenQuery(chip.getAttribute("data-allergen"));
+      var currentTokens = parseAllergenQueries(allergenInput.value);
+      var nextTokens = [];
+      var removed = false;
+
+      for (var i = 0; i < currentTokens.length; i++) {
+        if (normalizeAllergenQuery(currentTokens[i]) === chipNorm) {
+          removed = true;
+        } else {
+          nextTokens.push(currentTokens[i]);
+        }
+      }
+
+      if (!removed) {
+        nextTokens.push(chipLabel);
+      }
+
+      allergenInput.value = nextTokens.join(", ");
+      allergenQueries = parseAllergenQueries(allergenInput.value);
+      refreshAllergenViews();
+    });
+  }
+
   // Initial Render
+  syncAllergenUI();
   renderMenu();
   renderTables("");
   renderTableSelect();
