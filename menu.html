@@ -2,26 +2,25 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Delectable Foods — Digital Menu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Delectable Foods — Menu</title>
 <style>
   :root {
-    --bg: #faf6f0;
-    --card: #ffffff;
-    --primary: #7c2d12;
-    --primary-light: #9a3412;
-    --accent: #b45309;
-    --gold-bg: #fffbeb;
-    --gold-border: #f59e0b;
-    --text: #1f2937;
-    --muted: #6b7280;
-    --border: #e5ded5;
+    --bg: #FAF6F0;
+    --surface: #FFFFFF;
+    --primary: #7B2D26;
+    --accent: #C88A2E;
+    --accent-bg: #FFF7E8;
+    --accent-border: #E8C07D;
+    --text: #2A211C;
+    --muted: #6E6259;
+    --border: #E4DCD1;
+    --shadow: 0 2px 8px rgba(42, 33, 28, 0.06);
   }
 
   * {
     box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+    -webkit-tap-highlight-color: transparent;
   }
 
   html {
@@ -29,404 +28,379 @@
   }
 
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background-color: var(--bg);
     color: var(--text);
-    line-height: 1.5;
-    padding-bottom: 48px;
+    line-height: 1.45;
   }
 
-  /* Header */
-  header {
-    background: linear-gradient(135deg, #5c1f0c 0%, #8c3315 100%);
-    color: #fff;
+  .menu-header {
+    background: var(--primary);
+    color: #FFFDF9;
     text-align: center;
-    padding: 28px 20px 24px;
-    border-bottom: 4px solid #d97706;
+    padding: 24px 16px 20px;
+    border-bottom: 3px solid var(--accent);
   }
 
-  .est-badge {
-    display: inline-block;
+  .est-tag {
     font-size: 11px;
-    letter-spacing: 2.5px;
     text-transform: uppercase;
-    color: #fde68a;
-    border: 1px solid rgba(253, 230, 138, 0.5);
-    padding: 3px 12px;
-    border-radius: 999px;
-    margin-bottom: 8px;
+    letter-spacing: 2px;
+    color: #F3D5A5;
+    margin-bottom: 4px;
+    font-weight: 600;
   }
 
-  header h1 {
+  .brand-title {
     font-family: Georgia, "Times New Roman", serif;
     font-size: 28px;
     font-weight: 700;
-    letter-spacing: 0.5px;
-    margin-bottom: 4px;
+    letter-spacing: 0.6px;
+    margin: 0;
   }
 
-  header p {
-    font-size: 14px;
-    color: #fed7aa;
+  .brand-tagline {
+    font-size: 13px;
+    color: #F8EFE2;
+    margin-top: 6px;
+    opacity: 0.92;
   }
 
-  /* Sticky Category Jump Bar */
-  nav.category-nav {
+  .nav-bar {
     position: sticky;
     top: 0;
-    z-index: 50;
+    z-index: 40;
     background: rgba(250, 246, 240, 0.96);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--border);
-    padding: 10px 16px;
+    padding: 10px 14px;
     display: flex;
     justify-content: center;
-    gap: 10px;
+    gap: 8px;
   }
 
-  nav.category-nav a {
+  .nav-pill {
     text-decoration: none;
     color: var(--primary);
-    background: #fff;
+    background: var(--surface);
     border: 1px solid var(--border);
-    font-size: 14px;
-    font-weight: 600;
-    padding: 8px 16px;
-    border-radius: 999px;
-    transition: all 0.15s ease;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
-  }
-
-  nav.category-nav a:active,
-  nav.category-nav a:hover {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-  }
-
-  /* Container */
-  main {
-    max-width: 640px;
-    margin: 0 auto;
-    padding: 16px;
-  }
-
-  /* Specialty Highlight Banner */
-  .specialty-banner {
-    background: var(--gold-bg);
-    border: 1.5px solid var(--gold-border);
-    border-radius: 14px;
-    padding: 14px 16px;
-    margin-bottom: 22px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    box-shadow: 0 2px 6px rgba(180, 83, 9, 0.08);
-  }
-
-  .specialty-icon {
-    font-size: 26px;
-    flex-shrink: 0;
-  }
-
-  .specialty-banner-text strong {
-    display: block;
+    padding: 7px 14px;
+    border-radius: 20px;
     font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    color: #92400e;
-  }
-
-  .specialty-banner-text span {
-    font-size: 15px;
     font-weight: 600;
-    color: #451a03;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
   }
 
-  /* Sections */
-  section {
-    margin-bottom: 28px;
-    scroll-margin-top: 64px;
+  .nav-pill:active {
+    background: var(--primary);
+    color: #FFF;
+  }
+
+  .container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 16px 14px 40px;
+  }
+
+  .specialty-banner {
+    background: var(--accent-bg);
+    border: 1.5px solid var(--accent);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .specialty-star {
+    font-size: 20px;
+    line-height: 1.2;
+  }
+
+  .specialty-banner-title {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #8A580C;
+    margin-bottom: 2px;
+  }
+
+  .specialty-banner-text {
+    font-size: 13.5px;
+    color: var(--text);
+  }
+
+  .section-block {
+    scroll-margin-top: 60px;
+    margin-bottom: 26px;
+  }
+
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 0 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1.5px solid var(--border);
   }
 
   .section-title {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 20px;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: 700;
     color: var(--primary);
-    border-bottom: 2px solid var(--primary);
-    padding-bottom: 6px;
-    margin-bottom: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    margin: 0;
   }
 
-  .section-count {
-    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  .section-sub {
     font-size: 12px;
-    font-weight: 600;
     color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
   }
 
-  /* Menu Cards */
-  .menu-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .menu-item {
-    background: var(--card);
+  .card {
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 14px 16px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    padding: 14px 15px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
   }
 
-  .menu-item.specialty {
-    background: var(--gold-bg);
-    border: 2px solid var(--gold-border);
-    box-shadow: 0 3px 10px rgba(245, 158, 11, 0.14);
+  .card.specialty {
+    background: var(--accent-bg);
+    border: 1.5px solid var(--accent);
   }
 
-  .specialty-tag {
+  .specialty-badge {
     display: inline-block;
-    background: #d97706;
-    color: #fff;
-    font-size: 11px;
+    background: var(--accent);
+    color: #FFF;
+    font-size: 10.5px;
     font-weight: 700;
-    letter-spacing: 0.6px;
     text-transform: uppercase;
-    padding: 3px 9px;
+    letter-spacing: 0.6px;
+    padding: 3px 8px;
     border-radius: 6px;
     margin-bottom: 6px;
   }
 
-  .item-header {
+  .item-row {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: 12px;
-    margin-bottom: 4px;
   }
 
   .item-name {
-    font-size: 16px;
     font-weight: 700;
-    color: #111827;
+    font-size: 15.5px;
+    color: var(--text);
   }
 
   .item-price {
-    font-size: 15px;
     font-weight: 700;
+    font-size: 15px;
     color: var(--primary);
     white-space: nowrap;
-    flex-shrink: 0;
   }
 
   .item-desc {
-    font-size: 13.5px;
+    font-size: 13px;
     color: var(--muted);
-    line-height: 1.45;
+    margin-top: 4px;
   }
 
-  /* Footer */
-  footer {
+  .menu-footer {
     text-align: center;
-    padding: 16px;
-    font-size: 12.5px;
-    color: var(--muted);
+    padding: 20px 14px 10px;
     border-top: 1px solid var(--border);
-    max-width: 640px;
-    margin: 0 auto;
+    color: var(--muted);
+    font-size: 12px;
   }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="est-badge">EST. 2008</div>
-  <h1>Delectable Foods</h1>
-  <p>Authentic Singapore Heritage Cuisine</p>
+<header class="menu-header">
+  <div class="est-tag">Est. 2008 &bull; Singapore</div>
+  <h1 class="brand-title">Delectable Foods</h1>
+  <div class="brand-tagline">Authentic Local Flavours &amp; Traditional Classics</div>
 </header>
 
-<nav class="category-nav" aria-label="Menu Categories">
-  <a href="#mains">Main Dishes</a>
-  <a href="#desserts">Desserts</a>
-  <a href="#drinks">Drinks</a>
+<nav class="nav-bar">
+  <a href="#mains" class="nav-pill">Main Dishes</a>
+  <a href="#desserts" class="nav-pill">Desserts</a>
+  <a href="#drinks" class="nav-pill">Drinks</a>
 </nav>
 
-<main>
+<main class="container">
+
   <div class="specialty-banner">
-    <div class="specialty-icon">★</div>
-    <div class="specialty-banner-text">
-      <strong>Today's Specialty of the House</strong>
-      <span>Signature Nyonya Laksa — S$7.50</span>
+    <div class="specialty-star">&#9733;</div>
+    <div>
+      <div class="specialty-banner-title">Today&rsquo;s Specialties of the House</div>
+      <div class="specialty-banner-text">Try our signature <strong>Signature Nyonya Laksa ($7.50)</strong> and <strong>Chendol ($4.00)</strong> &mdash; crafted fresh daily using our heritage recipes.</div>
     </div>
   </div>
 
   <!-- MAIN DISHES -->
-  <section id="mains">
-    <h2 class="section-title">
-      Main Dishes
-      <span class="section-count">5 Items</span>
-    </h2>
-    <div class="menu-list">
+  <section id="mains" class="section-block">
+    <div class="section-head">
+      <h2 class="section-title">Main Dishes</h2>
+      <span class="section-sub">5 items</span>
+    </div>
 
-      <article class="menu-item">
-        <div class="item-header">
-          <div class="item-name">Hainanese Chicken Rice</div>
-          <div class="item-price">S$6.50</div>
-        </div>
-        <p class="item-desc">Poached or roasted chicken served with fragrant chicken-fat rice, ginger-garlic paste, chili sauce, and clear soup.</p>
-      </article>
+    <div class="card">
+      <div class="item-row">
+        <div class="item-name">Hainanese Chicken Rice</div>
+        <div class="item-price">$6.50</div>
+      </div>
+      <div class="item-desc">Poached or roasted chicken served with fragrant chicken-fat rice, ginger-garlic paste, chili sauce, and clear soup.</div>
+    </div>
 
-      <article class="menu-item specialty">
-        <div class="specialty-tag">★ Specialty of the House</div>
-        <div class="item-header">
-          <div class="item-name">Signature Nyonya Laksa</div>
-          <div class="item-price">S$7.50</div>
-        </div>
-        <p class="item-desc">Thick rice vermicelli in a rich, spicy coconut curry broth with prawns, fishcake, bean sprouts, and tau pok.</p>
-      </article>
+    <div class="card specialty">
+      <div class="specialty-badge">&#9733; Specialty of the House</div>
+      <div class="item-row">
+        <div class="item-name">Signature Nyonya Laksa</div>
+        <div class="item-price">$7.50</div>
+      </div>
+      <div class="item-desc">Thick rice vermicelli in a spicy coconut curry broth with prawns, fishcake, bean sprouts, and tau pok.</div>
+    </div>
 
-      <article class="menu-item">
-        <div class="item-header">
-          <div class="item-name">Nasi Lemak Royale</div>
-          <div class="item-price">S$7.00</div>
-        </div>
-        <p class="item-desc">Pandan-infused coconut rice with crispy fried chicken wing, sambal, fried egg, roasted peanuts, and ikan bilis.</p>
-      </article>
+    <div class="card">
+      <div class="item-row">
+        <div class="item-name">Nasi Lemak Royale</div>
+        <div class="item-price">$7.00</div>
+      </div>
+      <div class="item-desc">Pandan-infused coconut rice with crispy fried chicken wing, sambal, fried egg, roasted peanuts, and ikan bilis.</div>
+    </div>
 
-      <article class="menu-item">
-        <div class="item-header">
-          <div class="item-name">Bak Kut Teh (Pork Rib Soup)</div>
-          <div class="item-price">S$8.50</div>
-        </div>
-        <p class="item-desc">Tender pork ribs simmered in a rich peppery garlic broth, served with steamed white rice.</p>
-      </article>
+    <div class="card">
+      <div class="item-row">
+        <div class="item-name">Bak Kut Teh (Pork Rib Soup)</div>
+        <div class="item-price">$8.50</div>
+      </div>
+      <div class="item-desc">Tender pork ribs simmered in a rich peppery garlic broth, served with steamed white rice.</div>
+    </div>
 
-      <article class="menu-item">
-        <div class="item-header">
-          <div class="item-name">Fried Carrot Cake (Black or White)</div>
-          <div class="item-price">S$5.50</div>
-        </div>
-        <p class="item-desc">Wok-fried radish cake cubes with egg, preserved radish (chai poh), and garlic.</p>
-      </article>
-
+    <div class="card">
+      <div class="item-row">
+        <div class="item-name">Fried Carrot Cake (Black or White)</div>
+        <div class="item-price">$5.50</div>
+      </div>
+      <div class="item-desc">Wok-fried radish cake cubes with egg, preserved radish (chai poh), and garlic.</div>
     </div>
   </section>
 
   <!-- DESSERTS -->
-  <section id="desserts">
-    <h2 class="section-title">
-      Desserts
-      <span class="section-count">5 Items</span>
-    </h2>
-    <div class="menu-list">
+  <section id="desserts" class="section-block">
+    <div class="section-head">
+      <h2 class="section-title">Desserts</h2>
+      <span class="section-sub">5 items</span>
+    </div>
 
-      <article class="menu-item">
-        <div class="item-header">
-          <div class="item-name">Chendol</div>
-          <div class="item-price">S$4.00</div>
-        </div>
-        <p class="item-desc">Shaved ice topped with pandan green jelly, red beans, rich coconut milk, and gula melaka (palm sugar) syrup.</p>
-      </article>
+    <div class="card specialty">
+      <div class="specialty-badge">&#9733; Specialty of the House</div>
+      <div class="item-row">
+        <div class="item-name">Chendol</div>
+        <div class="item-price">$4.00</div>
+      </div>
+      <div class="item-desc">Shaved ice topped with pandan green jelly, red beans, rich coconut milk, and gula melaka (palm sugar) syrup.</div>
+    </div>
 
-      <article class="menu-item">
-        <div class="item-header">
-          <div class="item-name">Ice Kachang</div>
-          <div class="item-price">S$4.00</div>
-        </div>
-        <p class="item-desc">Mountain of shaved ice drizzled with rose and palm sugar syrups over red beans, sweet corn, grass jelly, and attap chee.</p>
-      </article>
+    <div class="card">
+      <div class="item-row">
+        <div class="item-name">Ice Kachang</div>
+        <div class="item-price">$4.00</div>
+      </div>
+      <div class="item-desc">Mountain of shaved ice drizzled with rose and palm sugar syrups over red beans, sweet corn, grass jelly, and attap chee.</div>
+    </div>
 
-      <article class="menu-item">
-        <div class="item-header">
-          <div class="item-name">Pulut Hitam (Black Glutinous Rice)</div>
-          <div class="item-price">S$4.50</div>
-        </div>
-        <p class="item-desc">Warm, sweet black glutinous rice porridge finished with a swirl of salted coconut cream.</p>
-      </article>
+    <div class="card">
+      <div class="item-row">
+        <div class="item-name">Pulut Hitam (Black Glutinous Rice)</div>
+        <div class="item-price">$4.50</div>
+      </div>
+      <div class="item-desc">Warm, sweet black glutinous rice porridge finished with a swirl of salted coconut cream.</div>
+    </div>
 
-      <article class="menu-item">
-        <div class="item-header">
-          <div class="item-name">Tau Suan with You Tiao</div>
-          <div class="item-price">S$3.50</div>
-        </div>
-        <p class="item-desc">Warm split mung bean dessert soup served with crispy fried dough fritters.</p>
-      </article>
+    <div class="card">
+      <div class="item-row">
+        <div class="item-name">Tau Suan with You Tiao</div>
+        <div class="item-price">$3.50</div>
+      </div>
+      <div class="item-desc">Warm split mung bean dessert soup served with crispy fried dough fritters.</div>
+    </div>
 
-      <article class="menu-item">
-        <div class="item-header">
-          <div class="item-name">Mango Pomelo Sago</div>
-          <div class="item-price">S$5.50</div>
-        </div>
-        <p class="item-desc">Chilled mango puree with fresh mango cubes, pomelo sacs, and pearl sago.</p>
-      </article>
-
+    <div class="card">
+      <div class="item-row">
+        <div class="item-name">Mango Pomelo Sago</div>
+        <div class="item-price">$5.50</div>
+      </div>
+      <div class="item-desc">Chilled mango puree with fresh mango cubes, pomelo sacs, and pearl sago.</div>
     </div>
   </section>
 
   <!-- DRINKS -->
-  <section id="drinks">
-    <h2 class="section-title">
-      Drinks
-      <span class="section-count">5 Items</span>
-    </h2>
-    <div class="menu-list">
+  <section id="drinks" class="section-block">
+    <div class="section-head">
+      <h2 class="section-title">Drinks</h2>
+      <span class="section-sub">5 items</span>
+    </div>
 
-      <article class="menu-item">
-        <div class="item-header">
-          <div class="item-name">Kopi / Teh (Hot or Iced)</div>
-          <div class="item-price">S$2.20 / S$2.80</div>
-        </div>
-        <p class="item-desc">Traditional Nanyang coffee or pulled milk tea sweetened with condensed milk.</p>
-      </article>
+    <div class="card">
+      <div class="item-row">
+        <div class="item-name">Kopi / Teh (Hot or Iced)</div>
+        <div class="item-price">$2.20 / $2.80</div>
+      </div>
+      <div class="item-desc">Traditional Nanyang coffee or pulled milk tea sweetened with condensed milk.</div>
+    </div>
 
-      <article class="menu-item">
-        <div class="item-header">
-          <div class="item-name">Yuan Yang (Hot or Iced)</div>
-          <div class="item-price">S$2.50 / S$3.00</div>
-        </div>
-        <p class="item-desc">Classic local blend of coffee and milk tea.</p>
-      </article>
+    <div class="card">
+      <div class="item-row">
+        <div class="item-name">Yuan Yang (Hot or Iced)</div>
+        <div class="item-price">$2.50 / $3.00</div>
+      </div>
+      <div class="item-desc">Classic local blend of coffee and milk tea.</div>
+    </div>
 
-      <article class="menu-item">
-        <div class="item-header">
-          <div class="item-name">Iced Calamansi Juice</div>
-          <div class="item-price">S$2.80</div>
-        </div>
-        <p class="item-desc">Freshly squeezed local lime juice with a sweet-tangy balance.</p>
-      </article>
+    <div class="card">
+      <div class="item-row">
+        <div class="item-name">Iced Calamansi Juice</div>
+        <div class="item-price">$2.80</div>
+      </div>
+      <div class="item-desc">Freshly squeezed local lime juice with a sweet-tangy balance.</div>
+    </div>
 
-      <article class="menu-item">
-        <div class="item-header">
-          <div class="item-name">Iced Bandung</div>
-          <div class="item-price">S$3.00</div>
-        </div>
-        <p class="item-desc">Chilled rose-syrup milk drink.</p>
-      </article>
+    <div class="card">
+      <div class="item-row">
+        <div class="item-name">Iced Bandung</div>
+        <div class="item-price">$3.00</div>
+      </div>
+      <div class="item-desc">Chilled rose-syrup milk drink.</div>
+    </div>
 
-      <article class="menu-item">
-        <div class="item-header">
-          <div class="item-name">Fresh Sugarcane Juice with Lemon</div>
-          <div class="item-price">S$3.20</div>
-        </div>
-        <p class="item-desc">Freshly pressed sugarcane juice served over ice with a squeeze of lemon.</p>
-      </article>
-
+    <div class="card">
+      <div class="item-row">
+        <div class="item-name">Fresh Sugarcane Juice with Lemon</div>
+        <div class="item-price">$3.20</div>
+      </div>
+      <div class="item-desc">Freshly pressed sugarcane juice served over ice with a squeeze of lemon.</div>
     </div>
   </section>
-</main>
 
-<footer>
-  <p><strong>Delectable Foods</strong> • EST. 2008 • Singapore</p>
-  <p style="margin-top:4px;">All prices in SGD. Please inform our staff of any food allergies.</p>
-</footer>
+  <footer class="menu-footer">
+    All prices are in SGD ($). Please inform our staff of any food allergies.<br>
+    Thank you for dining at Delectable Foods!
+  </footer>
+
+</main>
 
 </body>
 </html>
